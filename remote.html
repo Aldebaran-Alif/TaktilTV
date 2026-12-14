@@ -1,1120 +1,1249 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="TaktilTV">
+  <meta name="theme-color" content="#000000">
   <title>TaktilTV — TV Remote</title>
   <style>
+    @font-face {
+      font-family: "SF Pro";
+      src: url("/fonts/SF-Pro.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --t-primary: #9B2F00;
-      --t-on-primary: #FFFFFF;
-      --t-primary-container: #C2410C;
-      --t-on-primary-container: #FFECE7;
-      --t-secondary: #006A63;
-      --t-on-secondary: #FFFFFF;
-      --t-secondary-container: #99EFE5;
-      --t-on-secondary-container: #006F67;
-      --t-tertiary: #0051AF;
-      --t-on-tertiary: #FFFFFF;
-      --t-tertiary-container: #0069DE;
-      --t-on-tertiary-container: #ECF0FF;
-      --t-error: #BA1A1A;
-      --t-on-error: #FFFFFF;
-      --t-error-container: #FFDAD6;
-      --t-on-error-container: #93000A;
-      --t-surface: #FFF8F5;
-      --t-surface-low: #FCF2EB;
-      --t-surface-container: #F6ECE6;
-      --t-surface-high: #F0E6E0;
-      --t-surface-highest: #EAE1DA;
-      --t-surface-lowest: #FFFFFF;
-      --t-on-surface: #1F1B17;
-      --t-surface-variant: #FFDBD0;
-      --t-on-surface-variant: #59413A;
-      --t-outline: #8D7168;
-      --t-outline-variant: #E1BFB5;
+      --bg: #F2F2F7;
+      --pad: linear-gradient(180deg, #FFFFFF 0%, #ECECF1 100%);
+      --surface: #FFFFFF;
+      --surface-2: #E5E5EA;
+      --surface-3: #D1D1D6;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-sheet: rgba(246, 246, 250, 0.9);
+      --rim: rgba(0, 0, 0, 0.08);
+      --rim-hi: rgba(255, 255, 255, 0.92);
+      --ink: #000000;
+      --ink-2: rgba(60, 60, 67, 0.68);
+      --ink-3: rgba(60, 60, 67, 0.38);
+      --accent: #007AFF;
+      --green: #34C759;
+      --red: #FF3B30;
+      --indigo: #5856D6;
+      --sh-sm: 0 2px 10px rgba(0, 0, 0, 0.06), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      --sh-md: 0 12px 32px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.05);
+      --sh-lg: 0 24px 64px rgba(0, 0, 0, 0.22);
+      color-scheme: light;
     }
+
     html.dark {
+      --bg: #000000;
+      --pad: linear-gradient(180deg, #242428 0%, #17171A 100%);
+      --surface: #1C1C1E;
+      --surface-2: #2C2C2E;
+      --surface-3: #3A3A3C;
+      --glass: rgba(28, 28, 30, 0.74);
+      --glass-sheet: rgba(28, 28, 31, 0.92);
+      --rim: rgba(255, 255, 255, 0.11);
+      --rim-hi: rgba(255, 255, 255, 0.18);
+      --ink: #FFFFFF;
+      --ink-2: rgba(235, 235, 245, 0.62);
+      --ink-3: rgba(235, 235, 245, 0.34);
+      --accent: #0A84FF;
+      --green: #30D158;
+      --red: #FF453A;
+      --indigo: #7D7AFF;
+      --sh-sm: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+      --sh-md: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --sh-lg: 0 28px 80px rgba(0, 0, 0, 0.85);
       color-scheme: dark;
-      --t-primary: #FFB59D;
-      --t-on-primary: #5D1800;
-      --t-primary-container: #C2410C;
-      --t-on-primary-container: #FFECE7;
-      --t-secondary: #80D5CB;
-      --t-on-secondary: #003733;
-      --t-secondary-container: #007068;
-      --t-on-secondary-container: #9AF0E5;
-      --t-tertiary: #ADC6FF;
-      --t-on-tertiary: #002E69;
-      --t-tertiary-container: #0069DE;
-      --t-on-tertiary-container: #ECF0FF;
-      --t-error: #FFB4AB;
-      --t-on-error: #690005;
-      --t-error-container: #93000A;
-      --t-on-error-container: #FFDAD6;
-      --t-surface: #17130F;
-      --t-surface-low: #1F1B17;
-      --t-surface-container: #231F1B;
-      --t-surface-high: #2E2925;
-      --t-surface-highest: #393430;
-      --t-surface-lowest: #110D0A;
-      --t-on-surface: #EAE1DA;
-      --t-surface-variant: #59413A;
-      --t-on-surface-variant: #E1BFB5;
-      --t-outline: #A88A81;
-      --t-outline-variant: #59413A;
     }
-    * { -webkit-tap-highlight-color: transparent; }
-    body { touch-action: manipulation; padding-top: env(safe-area-inset-top); }
-    .safe-pb { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
-    .safe-nav { padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important; }
-    .material-symbols-outlined {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
     }
+    input { -webkit-user-select: text; user-select: text; }
     [hidden] { display: none !important; }
-    .pad-touch { touch-action: none; user-select: none; -webkit-user-select: none; }
-    .btn-on { transform: scale(0.94); filter: brightness(0.95); }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 100%/1.4 "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      touch-action: manipulation;
+      transition: background-color 260ms ease, color 260ms ease;
+    }
+
+    button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Spatial App Stage — scales smoothly into depth when any iOS sheet opens */
+    .stage {
+      height: 100dvh;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transform-origin: 50% 8%;
+      will-change: transform, border-radius;
+      overflow: hidden;
+    }
+
+    /* Top Chrome: Floating Minimal Pills */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .pill {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-sm);
+      font: 600 0.875rem/1 "SF Pro", -apple-system, system-ui, sans-serif;
+      letter-spacing: -0.01em;
+      transition: transform 90ms ease-out, background-color 140ms ease;
+    }
+    .pill:active, .on { transform: scale(0.94) !important; }
+    .pill-sq { width: 38px; padding: 0; }
+    .pill-red { color: var(--red); background: rgba(255, 69, 58, 0.16); border-color: rgba(255, 69, 58, 0.25); }
+    .pill-sleep { color: var(--indigo); background: rgba(125, 122, 255, 0.16); border-color: rgba(125, 122, 255, 0.28); font-variant-numeric: tabular-nums; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex-shrink: 0; transition: background-color 200ms, box-shadow 200ms; }
+    .dot.live { background: var(--green); box-shadow: 0 0 8px rgba(48, 209, 88, 0.7); }
+    .tv-lbl { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Standby State (clean Apple Power Orb) */
+    .standby {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+    }
+    .orb {
+      width: 164px; height: 164px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #3B9EFF 0%, var(--accent) 58%, #0055D4 100%);
+      color: #FFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 24px 60px rgba(10, 132, 255, 0.36), inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+      transition: transform 110ms ease-out, box-shadow 140ms ease;
+    }
+    .orb:active { transform: scale(0.93); box-shadow: 0 10px 26px rgba(10, 132, 255, 0.28); }
+    .orb b { font: 600 0.9375rem/1 "SF Pro", -apple-system, system-ui, sans-serif; letter-spacing: -0.01em; }
+    .standby h1 { margin: 0; font: 700 1.5rem/1.12 "SF Pro", -apple-system, system-ui, sans-serif; letter-spacing: -0.025em; }
+    .standby p { margin: 6px 0 0; font-size: 0.875rem; color: var(--ink-2); }
+
+    /* Active Remote Layout — Authentic Apple TV Control Center Ergonomics */
+    .remote-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* HERO: Giant Apple TV Touchpad + Edge Clickpad */
+    .pad {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      border-radius: 36px;
+      background: var(--pad);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-md);
+      overflow: hidden;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 110ms ease-out;
+    }
+    .pad::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      border: 1px solid var(--rim-hi);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 45%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .reticle {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 96px; height: 96px;
+      margin: -48px 0 0 -48px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(10, 132, 255, 0.28) 0%, rgba(10, 132, 255, 0.02) 70%);
+      border: 1px solid rgba(10, 132, 255, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 160ms ease;
+    }
+    .reticle.show { opacity: 1; }
+    .pad-mode {
+      position: absolute;
+      top: 14px; right: 14px;
+      z-index: 3;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(128, 128, 138, 0.16);
+      color: var(--ink-2);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 90ms ease-out, color 140ms;
+    }
+    .pad-mode.cursor { background: rgba(10, 132, 255, 0.2); color: var(--accent); }
+    .pad-mode:active { transform: scale(0.93); }
+
+    .pad-hint {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      pointer-events: none;
+    }
+    .pad-hint b {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      letter-spacing: -0.01em;
+    }
+    .pad-hint span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      min-height: 16px;
+    }
+
+    /* Tactile Edge Chevrons (tap directly for instant D-pad + hold-to-repeat) */
+    .edge {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-3);
+      transition: color 90ms ease, transform 90ms ease-out;
+    }
+    .edge:active, .edge.on { color: var(--ink); transform: scale(1.18); }
+    .edge-u { top: 6px; left: 50%; width: 76px; height: 48px; margin-left: -38px; }
+    .edge-d { bottom: 6px; left: 50%; width: 76px; height: 48px; margin-left: -38px; }
+    .edge-l { left: 6px; top: 50%; width: 48px; height: 76px; margin-top: -38px; }
+    .edge-r { right: 6px; top: 50%; width: 48px; height: 76px; margin-top: -38px; }
+
+    /* Apple TV Remote Circular Controls Cluster */
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .circ {
+      height: 58px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 90ms ease-out, filter 90ms ease;
+    }
+    .circ:active, .circ.on { transform: scale(0.94); filter: brightness(1.15); }
+    .circ-accent { background: var(--accent); color: #FFF; border-color: transparent; box-shadow: 0 8px 24px rgba(10, 132, 255, 0.32); }
+
+    /* Control Center Fluid Volume Bar + Mute */
+    .vol-row {
+      display: grid;
+      grid-template-columns: 1fr 56px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cc-vol {
+      position: relative;
+      height: 56px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-sm);
+      overflow: hidden;
+      touch-action: none;
+      cursor: ew-resize;
+      will-change: transform;
+    }
+    .cc-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50%;
+      background: var(--ink);
+      opacity: 0.94;
+      pointer-events: none;
+      will-change: width;
+    }
+    .cc-fg {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 600 0.875rem/1 "SF Pro", -apple-system, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      mix-blend-mode: difference;
+      color: #FFF;
+    }
+    .mute-btn {
+      height: 56px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 90ms ease-out, color 140ms, background-color 140ms;
+    }
+    .mute-btn:active, .mute-btn.on { transform: scale(0.93); }
+    .mute-btn.muted { background: rgba(255, 69, 58, 0.18); border-color: rgba(255, 69, 58, 0.3); color: var(--red); }
+
+    /* Bottom Floating Glass Utility Dock */
+    .dock {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-sm);
+    }
+    .dock button {
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: var(--ink-2);
+      font-size: 0.625rem;
+      font-weight: 600;
+      transition: transform 90ms ease-out, color 120ms, background-color 120ms;
+    }
+    .dock button:active, .dock button.on { transform: scale(0.92); color: var(--ink); background: rgba(128, 128, 138, 0.16); }
+
+    /* Unified Interruptible Draggable iOS Sheet */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+    .scrim.open { pointer-events: auto; }
+
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      max-height: 86dvh;
+      z-index: 45;
+      transform: translate3d(-50%, 100%, 0);
+      background: var(--glass-sheet);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border-top: 0.5px solid var(--rim-hi);
+      border-radius: 30px 30px 0 0;
+      box-shadow: var(--sh-lg);
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+    .sheet-drag {
+      padding: 10px 20px 12px;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .grabber { width: 38px; height: 5px; border-radius: 999px; background: var(--ink-3); margin: 0 auto 10px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sheet-head h2 { margin: 0; font: 700 1.25rem/1.15 "SF Pro", -apple-system, system-ui, sans-serif; letter-spacing: -0.02em; }
+    .sheet-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 20px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sheet-body::-webkit-scrollbar { display: none; }
+
+    /* Sheet UI Building Blocks (iOS Grouped Inset) */
+    .lbl-sm { margin: 0 0 6px 12px; font-size: 0.75rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0.01em; }
+    .group {
+      background: var(--surface);
+      border: 0.5px solid var(--rim);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-bottom: 0.5px solid var(--rim);
+    }
+    .row:last-child { border-bottom: 0; }
+    .row b { display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+    .row small { display: block; font-size: 0.8125rem; color: var(--ink-2); }
+
+    .btn-block {
+      width: 100%;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 0.5px solid var(--rim);
+      font: 600 0.9375rem/1 -apple-system, system-ui, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 90ms ease-out, filter 90ms;
+    }
+    .btn-block:active { transform: scale(0.96); filter: brightness(1.1); }
+    .btn-blue { background: var(--accent); color: #FFF; border-color: transparent; }
+    .btn-red { background: var(--red); color: #FFF; border-color: transparent; }
+    .btn-soft-red { background: rgba(255, 69, 58, 0.16); color: var(--red); border-color: rgba(255, 69, 58, 0.25); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .tile {
+      padding: 13px 10px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 0.5px solid var(--rim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: transform 90ms ease-out;
+    }
+    .tile:active { transform: scale(0.95); }
+    .tile.active { background: rgba(10, 132, 255, 0.18); border-color: rgba(10, 132, 255, 0.45); color: var(--accent); }
+
+    .ios-sw {
+      position: relative;
+      width: 51px; height: 31px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      flex-shrink: 0;
+      transition: background-color 200ms cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .ios-sw[aria-checked="true"] { background: var(--green); }
+    .ios-sw::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 27px; height: 27px;
+      border-radius: 50%;
+      background: #FFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .ios-sw[aria-checked="true"]::after { transform: translateX(20px); }
+
+    .ios-in {
+      width: 100%; height: 46px; border-radius: 14px;
+      border: 0.5px solid var(--rim); background: var(--surface);
+      color: var(--ink); font: inherit; font-size: 1rem; padding: 0 14px;
+    }
+
+    .clock-big {
+      margin: 2px 0 0;
+      font: 700 2.25rem/1.05 "SF Pro", -apple-system, system-ui, sans-serif;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sleep-hero {
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(125, 122, 255, 0.22) 0%, rgba(10, 132, 255, 0.14) 100%);
+      border: 0.5px solid rgba(125, 122, 255, 0.3);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .day-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .day-7 button {
+      height: 36px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: var(--surface); border: 0.5px solid var(--rim); color: var(--ink-2);
+    }
+    .day-7 button.sel { background: var(--accent); color: #FFF; border-color: transparent; }
+
+    .picker { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 0; }
+    .picker-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .picker-val {
+      width: 72px; height: 56px; border-radius: 14px;
+      background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+      font: 700 1.875rem/1 "SF Pro", -apple-system, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Toast & 60s Pre-Shutdown Banner */
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%; transform: translateX(-50%);
+      z-index: 60;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--glass-sheet);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 0.5px solid var(--rim);
+      box-shadow: var(--sh-lg);
+      font-size: 0.8125rem; font-weight: 600;
+      white-space: nowrap;
+    }
+    .warn-bar {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 400px;
+      z-index: 55;
+      padding: 12px 14px; border-radius: 18px;
+      background: var(--red); color: #FFF;
+      box-shadow: var(--sh-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .mini {
+      height: 30px; padding: 0 12px; border-radius: 999px;
+      background: var(--surface-2); font-size: 0.75rem; font-weight: 600;
+    }
+
+    svg.ic {
+      width: 21px; height: 21px;
+      stroke: currentColor; stroke-width: 1.85;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none; pointer-events: none; flex-shrink: 0;
+    }
+    svg.ic-sm { width: 16px; height: 16px; }
+    svg.ic-lg { width: 24px; height: 24px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .pill, .dock, .sheet, .toast {
+        background: var(--surface) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
+    @media (prefers-contrast: more) {
+      :root, html.dark { --rim: currentColor; }
+    }
   </style>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'light-primary': 'var(--t-primary)',
-            'light-on-primary': 'var(--t-on-primary)',
-            'light-primary-container': 'var(--t-primary-container)',
-            'light-on-primary-container': 'var(--t-on-primary-container)',
-            'light-secondary': 'var(--t-secondary)',
-            'light-on-secondary': 'var(--t-on-secondary)',
-            'light-secondary-container': 'var(--t-secondary-container)',
-            'light-on-secondary-container': 'var(--t-on-secondary-container)',
-            'light-tertiary': 'var(--t-tertiary)',
-            'light-on-tertiary': 'var(--t-on-tertiary)',
-            'light-tertiary-container': 'var(--t-tertiary-container)',
-            'light-on-tertiary-container': 'var(--t-on-tertiary-container)',
-            'light-error': 'var(--t-error)',
-            'light-on-error': 'var(--t-on-error)',
-            'light-error-container': 'var(--t-error-container)',
-            'light-on-error-container': 'var(--t-on-error-container)',
-            'light-surface': 'var(--t-surface)',
-            'light-surface-container-lowest': 'var(--t-surface-lowest)',
-            'light-surface-container-low': 'var(--t-surface-low)',
-            'light-surface-container': 'var(--t-surface-container)',
-            'light-surface-container-high': 'var(--t-surface-high)',
-            'light-surface-container-highest': 'var(--t-surface-highest)',
-            'light-on-surface': 'var(--t-on-surface)',
-            'light-surface-variant': 'var(--t-surface-variant)',
-            'light-on-surface-variant': 'var(--t-on-surface-variant)',
-            'light-outline': 'var(--t-outline)',
-            'light-outline-variant': 'var(--t-outline-variant)',
-          },
-          borderRadius: { 'sm': '8px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '24px', 'full': '9999px' },
-          spacing: {
-            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px',
-            'gutter-lg': '20px', 'gutter-xl': '24px', 'page-margin': '20px',
-          },
-          fontFamily: {
-            'display': ['"Outfit"', '-apple-system', 'sans-serif'],
-            'headline': ['"Outfit"', '-apple-system', 'sans-serif'],
-            'title': ['"DM Sans"', '-apple-system', 'sans-serif'],
-            'body': ['"DM Sans"', '-apple-system', 'sans-serif'],
-            'label': ['"DM Sans"', '-apple-system', 'sans-serif'],
-            'mono': ['"Space Mono"', 'ui-monospace', 'monospace'],
-          },
-          fontSize: {
-            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
-            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
-            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
-            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
-            'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
-          },
-        },
-      },
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[100dvh] max-w-md mx-auto flex flex-col justify-between bg-light-surface">
+<body>
+<main id="stage" class="stage">
+  <!-- Minimal Translucent Top Chrome -->
+  <header class="top">
+    <button type="button" data-sheet="tv" class="pill" aria-label="Perangkat dan Monitor TV">
+      <span id="hdr-dot" class="dot"></span>
+      <span id="hdr-tv-name" class="tv-lbl">PC TV</span>
+      <svg class="ic ic-sm" style="color:var(--ink-2)" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button type="button" data-sheet="sleep" class="pill pill-sleep" aria-label="Jadwal Mati Otomatis">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span id="hdr-timer">Tidur</span>
+      </button>
+      <button type="button" data-sheet="power" class="pill pill-sq pill-red" aria-label="Kontrol Daya">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+      </button>
+    </div>
+  </header>
 
-    <!-- Shared Shell Header (for Remote, Jadwal, Media) -->
-    <header id="shell-header" class="px-page-margin pt-3 pb-2 flex items-center justify-between gap-gutter-sm">
-      <button type="button" data-go="perangkat" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm hover:bg-light-surface-container">
-        <span id="hdr-dot" class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
-        <span id="hdr-tv-name" class="font-label text-label-lg text-light-on-surface truncate max-w-[140px]">PC TV</span>
-        <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+  <!-- ACTIVE APPLE TV REMOTE SURFACE (single-screen, zero tab bar!) -->
+  <div id="active" class="remote-body">
+    <!-- Hero: Edge-to-Edge Apple TV Touchpad + Direct Tap Arrows -->
+    <section id="pad" class="pad" aria-label="Touchpad dan Navigasi">
+      <div id="reticle" class="reticle"></div>
+      <button id="pad-mode" type="button" class="pad-mode">Gestur</button>
+
+      <button type="button" data-k="up" data-repeat class="edge edge-u" aria-label="Atas">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <button type="button" data-k="down" data-repeat class="edge edge-d" aria-label="Bawah">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button type="button" data-k="left" data-repeat class="edge edge-l" aria-label="Kiri">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" data-k="right" data-repeat class="edge edge-r" aria-label="Kanan">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
 
-      <div class="flex items-center gap-gutter-sm">
-        <button type="button" data-go="jadwal" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm font-label text-label-md">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">bedtime</span>
-          <span id="hdr-timer" class="tabular-nums">Timer</span>
-        </button>
-        <button type="button" data-go="pengaturan" aria-label="Pengaturan Remote" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
-        </button>
+      <div class="pad-hint">
+        <b id="pad-status">Usap atau ketuk OK</b>
+        <span id="pad-sub">2 jari kembali · tahan untuk aksi</span>
       </div>
-    </header>
+    </section>
 
-    <!-- Contextual Sub-view Header -->
-    <header id="sub-header" hidden class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
-      <div class="flex items-center gap-gutter-sm">
-        <button id="sub-back" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high">
-          <span id="sub-back-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
-        </button>
-        <div>
-          <h1 id="sub-title" class="font-headline text-title-lg text-light-on-surface">Judul</h1>
-          <p id="sub-subtitle" class="font-body text-label-md text-light-on-surface-variant"></p>
-        </div>
-      </div>
-      <button id="sub-action" type="button" hidden class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
-        <span id="sub-action-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">gamepad</span>
-        <span id="sub-action-text">Aksi</span>
+    <!-- Primary Controls: Back / Home / Keyboard+Voice -->
+    <section class="ctrl-grid" aria-label="Navigasi Cepat">
+      <button type="button" data-k="back" class="circ" aria-label="Kembali">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Kembali</span>
       </button>
-    </header>
+      <button type="button" data-k="home" class="circ" aria-label="Beranda">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2.5"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+      </button>
+      <button type="button" data-sheet="kb" data-focus="1" class="circ" aria-label="Ketik dan Cari">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Cari</span>
+      </button>
+    </section>
 
-    <!-- 1. REMOTE UTAMA (D-PAD) -->
-    <main data-view="remote" class="px-page-margin py-1 flex-1 flex flex-col justify-between gap-2.5 safe-pb">
-      <section class="grid grid-cols-4 gap-gutter-sm">
-        <button id="btn-power-menu" type="button" aria-label="Menu Daya TV dan PC" class="h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-primary-container active:scale-95">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">power_settings_new</span>
-        </button>
-        <button type="button" data-go="touchpad" aria-label="Mode Touchpad" class="h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">touch_app</span>
-        </button>
-        <button type="button" data-go="keyboard" data-voice-auto="1" aria-label="Perintah Suara" class="h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
-        </button>
-        <button type="button" data-go="keyboard" data-focus-input="1" aria-label="Buka Keyboard" class="h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
-        </button>
-      </section>
+    <!-- Playback Controls: -10s / Play-Pause / +10s -->
+    <section class="ctrl-grid" aria-label="Pemutar Video">
+      <button type="button" data-k="seekback" class="circ" aria-label="Mundur 10 detik">−10</button>
+      <button type="button" data-k="play" class="circ circ-accent" aria-label="Putar atau Jeda">
+        <svg class="ic ic-lg" viewBox="0 0 24 24"><polygon points="5 4 14 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="18" y1="5" x2="18" y2="19"/><line x1="21" y1="5" x2="21" y2="19"/></svg>
+      </button>
+      <button type="button" data-k="seekfwd" class="circ" aria-label="Maju 10 detik">+10</button>
+    </section>
 
-      <!-- Active Shutdown Countdown Pill -->
-      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
-        <div class="flex items-center gap-gutter-sm min-w-0">
-          <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">timer</span>
-          <div class="flex flex-col min-w-0">
-            <span id="pill-title" class="font-label text-label-md text-light-on-surface truncate">Mati otomatis nonaktif</span>
-            <span id="pill-sub" class="font-body text-label-sm text-light-on-surface-variant tabular-nums truncate">Ketuk untuk pasang timer PC</span>
-          </div>
+    <!-- Fluid Control Center Volume Bar + Mute (always right under thumb!) -->
+    <section class="vol-row" aria-label="Volume PC">
+      <div id="cc-vol" class="cc-vol" role="slider" aria-label="Volume Master PC" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div id="cc-fill" class="cc-fill"></div>
+        <div class="cc-fg">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          <span id="cc-lbl">50%</span>
         </div>
-        <button id="pill-btn" type="button" class="shrink-0 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high">Atur</button>
-      </section>
-
-      <!-- Tactile D-Pad -->
-      <section class="flex items-center justify-center">
-        <div class="relative w-56 h-56 rounded-full bg-light-surface-container border border-light-outline-variant flex items-center justify-center">
-          <button type="button" data-k="up" data-repeat aria-label="Atas" class="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-11 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_up</span>
-          </button>
-          <button type="button" data-k="down" data-repeat aria-label="Bawah" class="absolute bottom-2 left-1/2 -translate-x-1/2 w-12 h-11 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_down</span>
-          </button>
-          <button type="button" data-k="left" data-repeat aria-label="Kiri" class="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-12 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_left</span>
-          </button>
-          <button type="button" data-k="right" data-repeat aria-label="Kanan" class="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-12 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_right</span>
-          </button>
-          <button type="button" data-k="ok" class="w-20 h-20 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center border-4 border-light-surface hover:bg-light-primary-container">
-            <span class="font-headline text-title-lg">OK</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Navigation Row -->
-      <section class="grid grid-cols-3 gap-gutter-sm">
-        <button type="button" data-k="back" class="h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
-          <span class="font-label text-label-md">Kembali</span>
-        </button>
-        <button type="button" id="btn-home-tv" class="h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
-          <span class="font-label text-label-md">Beranda</span>
-        </button>
-        <button type="button" data-go="sumber" class="h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">input</span>
-          <span class="font-label text-label-md">Sumber</span>
-        </button>
-      </section>
-
-      <!-- Volume & Track Rockers -->
-      <section class="grid grid-cols-3 gap-gutter-md items-stretch">
-        <div class="rounded-xl bg-light-surface-container border border-light-outline-variant p-1 flex flex-col items-center justify-between">
-          <button type="button" data-k="volup" data-repeat aria-label="Volume Naik" class="w-full py-1.5 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
-          </button>
-          <span class="font-label text-label-sm text-light-on-surface-variant">VOL</span>
-          <button type="button" data-k="voldown" data-repeat aria-label="Volume Turun" class="w-full py-1.5 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">remove</span>
-          </button>
-        </div>
-
-        <div class="flex flex-col justify-between gap-gutter-sm">
-          <button type="button" data-k="mute" aria-label="Bisukan Suara" class="flex-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_off</span>
-          </button>
-          <button type="button" data-go="sumber" aria-label="Daftar Aplikasi" class="flex-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apps</span>
-          </button>
-        </div>
-
-        <div class="rounded-xl bg-light-surface-container border border-light-outline-variant p-1 flex flex-col items-center justify-between">
-          <button type="button" data-k="next" aria-label="Video Berikutnya" class="w-full py-1.5 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skip_next</span>
-          </button>
-          <span class="font-label text-label-sm text-light-on-surface-variant">VID</span>
-          <button type="button" data-k="prev" aria-label="Video Sebelumnya" class="w-full py-1.5 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skip_previous</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- 2. TOUCHPAD & GESTUR -->
-    <main data-view="touchpad" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col justify-between gap-gutter-md pb-gutter-xl">
-      <section id="touch-surface" class="pad-touch flex-1 min-h-[340px] rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center justify-between relative">
-        <div class="w-full flex items-center justify-between">
-          <span class="font-label text-label-md text-light-on-surface-variant">AREA SENTUH PRESISI</span>
-          <button id="touch-mode-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-label text-label-sm">
-            Mode: Gestur TV
-          </button>
-        </div>
-
-        <div class="flex flex-col items-center gap-gutter-sm text-center py-gutter-xl pointer-events-none">
-          <div class="w-16 h-16 rounded-full bg-light-surface-container border border-light-outline-variant flex items-center justify-center text-light-primary">
-            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">swipe</span>
-          </div>
-          <p id="touch-hint" class="font-body text-body-md text-light-on-surface max-w-xs text-pretty">
-            Usap atas/bawah/kiri/kanan untuk navigasi. Ketuk sekali untuk OK.
-          </p>
-          <span id="touch-feedback" class="font-label text-label-sm text-light-secondary min-h-[16px]"></span>
-        </div>
-
-        <div class="w-full grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant pointer-events-none">
-          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">pan_tool_alt</span>
-            <span class="font-label text-label-sm">2 jari: Gulir / Kembali</span>
-          </div>
-          <div class="flex items-center justify-end gap-gutter-xs text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">touch_app</span>
-            <span class="font-label text-label-sm">Tahan: Kembali / Klik Kanan</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
-        <button type="button" data-k="seekback" aria-label="Mundur 10 detik" class="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay_10</span>
-        </button>
-        <button type="button" data-k="play" aria-label="Putar atau Jeda" class="flex-1 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center gap-gutter-xs hover:bg-light-primary-container">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_pause</span>
-          <span class="font-label text-label-lg">Putar / Jeda</span>
-        </button>
-        <button type="button" data-k="seekfwd" aria-label="Maju 10 detik" class="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forward_10</span>
-        </button>
-      </section>
-
-      <section class="grid grid-cols-3 gap-gutter-sm">
-        <button type="button" data-k="back" class="h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
-          <span class="font-label text-label-md">Kembali</span>
-        </button>
-        <button type="button" data-go="keyboard" data-focus-input="1" class="h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
-          <span class="font-label text-label-md">Ketik</span>
-        </button>
-        <button type="button" data-go="keyboard" data-voice-auto="1" class="h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
-          <span class="font-label text-label-md">Suara</span>
-        </button>
-      </section>
-    </main>
-
-    <!-- 3. JADWAL MATI OTOMATIS -->
-    <main data-view="jadwal" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col gap-gutter-md safe-pb">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <h1 class="font-headline text-headline-md text-light-on-surface">Jadwal Mati</h1>
-        <button type="button" data-go="riwayat" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:underline">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">eco</span>
-          <span>Riwayat Hemat</span>
-        </button>
       </div>
+      <button id="mute-btn" type="button" data-k="mute" class="mute-btn" aria-label="Bisukan Suara">
+        <svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </section>
 
-      <section id="sched-hero" class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex items-start justify-between gap-gutter-sm">
-          <div class="flex flex-col gap-gutter-xs">
-            <span id="hero-badge" class="font-label text-label-md uppercase tracking-wide">Timer Nonaktif</span>
-            <p id="hero-clock" class="font-mono text-display-lg-mobile tabular-nums">00:00:00</p>
-            <span id="hero-desc" class="font-body text-body-md">Pilih preset di bawah untuk mematikan PC otomatis</span>
-          </div>
-          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">bedtime</span>
-        </div>
-        <div id="hero-actions" class="flex items-center gap-gutter-sm" hidden>
-          <button id="btn-extend-15" type="button" class="rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-md hover:bg-light-surface-container-low">Tambah 15 mnt</button>
-          <button id="btn-cancel-timer" type="button" class="rounded-full border border-light-on-secondary-container px-gutter-md py-2 font-label text-label-md hover:opacity-80">Batalkan</button>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 class="font-label text-label-md text-light-on-surface-variant">TIMER CEPAT SEKALI PAKAI</h2>
-        <div class="grid grid-cols-4 gap-gutter-sm">
-          <button type="button" data-preset="15" class="h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container tabular-nums">15 mnt</button>
-          <button type="button" data-preset="30" class="h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container tabular-nums">30 mnt</button>
-          <button type="button" data-preset="60" class="h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container tabular-nums">1 jam</button>
-          <button type="button" data-preset="120" class="h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container tabular-nums">2 jam</button>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="font-label text-label-md text-light-on-surface-variant">JADWAL RUTIN</h2>
-          <span id="sched-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0 jadwal</span>
-        </div>
-        <div id="sched-list" class="flex flex-col gap-gutter-sm"></div>
-      </section>
-
-      <div class="pt-gutter-xs">
-        <button type="button" data-go="buat-jadwal" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-container">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_alarm</span>
-          <span>Buat Jadwal Mati Baru</span>
-        </button>
-      </div>
-    </main>
-
-    <!-- 4. BUAT JADWAL MATI -->
-    <main data-view="buat-jadwal" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col gap-gutter-lg pb-gutter-xl">
-      <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md">
-        <span class="font-label text-label-md text-light-on-surface-variant">PILIH WAKTU MATI OTOMATIS</span>
-        <div class="flex items-center justify-center gap-gutter-md">
-          <div class="flex flex-col items-center gap-gutter-xs">
-            <button type="button" data-pick="h+" aria-label="Tambah jam" class="w-10 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
-              <span class="material-symbols-outlined text-title-lg">keyboard_arrow_up</span>
-            </button>
-            <div class="w-20 h-16 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
-              <span id="pick-h" class="font-mono text-display-lg-mobile text-light-on-surface tabular-nums">23</span>
-            </div>
-            <button type="button" data-pick="h-" aria-label="Kurangi jam" class="w-10 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
-              <span class="material-symbols-outlined text-title-lg">keyboard_arrow_down</span>
-            </button>
-          </div>
-          <span class="font-mono text-display-lg-mobile text-light-on-surface">:</span>
-          <div class="flex flex-col items-center gap-gutter-xs">
-            <button type="button" data-pick="m+" aria-label="Tambah menit" class="w-10 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
-              <span class="material-symbols-outlined text-title-lg">keyboard_arrow_up</span>
-            </button>
-            <div class="w-20 h-16 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
-              <span id="pick-m" class="font-mono text-display-lg-mobile text-light-on-surface tabular-nums">00</span>
-            </div>
-            <button type="button" data-pick="m-" aria-label="Kurangi menit" class="w-10 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
-              <span class="material-symbols-outlined text-title-lg">keyboard_arrow_down</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-xs">
-        <label for="new-sched-name" class="font-label text-label-md text-light-on-surface-variant">NAMA JADWAL</label>
-        <input id="new-sched-name" type="text" value="Tidur Malam" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-3 font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-md text-light-on-surface-variant">ULANGI SETIAP HARI</span>
-        <div id="day-chips" class="grid grid-cols-7 gap-gutter-xs"></div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-md text-light-on-surface-variant">PERILAKU SEBELUM MATI</span>
-        <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-body text-title-md text-light-on-surface">Turunkan volume perlahan</span>
-            <span class="font-body text-body-md text-light-on-surface-variant">Kecilkan suara bertahap 60 detik sebelum PC mati.</span>
-          </div>
-          <button id="new-fade" type="button" role="switch" aria-checked="true" class="sw-btn"></button>
-        </div>
-        <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-body text-title-md text-light-on-surface">Peringatan di layar ponsel</span>
-            <span class="font-body text-body-md text-light-on-surface-variant">Tampilkan banner pengingat sebelum mati agar bisa diperpanjang.</span>
-          </div>
-          <button id="new-notify" type="button" role="switch" aria-checked="true" class="sw-btn"></button>
-        </div>
-      </section>
-
-      <div class="pt-gutter-sm mt-auto">
-        <button id="save-sched-btn" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg hover:bg-light-primary-container">Simpan Jadwal</button>
-      </div>
-    </main>
-
-    <!-- 5. KEYBOARD & SUARA -->
-    <main data-view="keyboard" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col justify-between gap-gutter-lg pb-gutter-xl">
-      <section class="flex flex-col gap-gutter-md">
-        <div class="relative flex items-center">
-          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-4" aria-hidden="true">search</span>
-          <input id="kb-input" type="text" placeholder="Ketik kata kunci ke TV..." class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-11 pr-20 py-3.5 font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-          <button id="kb-send" type="button" class="absolute right-2 rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-md hover:bg-light-primary-container">Kirim</button>
-        </div>
-
-        <div class="flex gap-gutter-sm">
-          <button type="button" data-k="search" class="flex-1 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
-            <span class="material-symbols-outlined text-body-md">search</span> Buka Kolom Cari
-          </button>
-          <button type="button" data-k="backspace" class="h-10 px-4 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
-            <span class="material-symbols-outlined text-body-md">backspace</span> Hapus
-          </button>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <span class="font-label text-label-md text-light-on-surface-variant">PENCARIAN TERAKHIR</span>
-          <div id="recent-searches" class="flex flex-wrap gap-gutter-sm"></div>
-        </div>
-      </section>
-
-      <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
-        <button id="mic-btn" type="button" aria-label="Mulai Perintah Suara" class="w-20 h-20 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-primary-container active:scale-95 transition-transform">
-          <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">mic</span>
-        </button>
-        <div class="flex flex-col gap-gutter-xs">
-          <h2 id="mic-title" class="font-headline text-title-lg text-light-on-surface">Ketuk untuk Bicara ke TV</h2>
-          <p id="mic-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Katakan “Kecilkan volume”, “Jeda”, “Matikan dalam 30 menit”, atau judul video untuk diketik.
-          </p>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-md text-light-on-surface-variant">PERINTAH CEPAT</span>
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <button type="button" data-preset="30" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md text-left hover:bg-light-surface-container-low">
-            <span class="font-label text-label-md text-light-on-surface block">“Matikan dalam 30 mnt”</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant">Atur timer tidur PC</span>
-          </button>
-          <button type="button" data-k="mute" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md text-left hover:bg-light-surface-container-low">
-            <span class="font-label text-label-md text-light-on-surface block">“Bisukan suara TV”</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant">Matikan / nyalakan audio</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- 6. APLIKASI & SUMBER -->
-    <main data-view="sumber" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col gap-gutter-lg pb-gutter-xl">
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 class="font-label text-label-md text-light-on-surface-variant">MONITOR LAYAR PC</h2>
-        <div id="monitor-grid" class="grid grid-cols-2 gap-gutter-sm items-stretch"></div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 class="font-label text-label-md text-light-on-surface-variant">MODE &amp; KONTROL BROWSER</h2>
-        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
-          <button type="button" data-tv="launch" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low">
-            <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg">smart_display</span>
-            </div>
-            <span class="font-label text-label-md text-light-on-surface">YouTube TV</span>
-          </button>
-          <button type="button" data-tv="web" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low">
-            <div class="w-12 h-12 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg">public</span>
-            </div>
-            <span class="font-label text-label-md text-light-on-surface">YouTube Web</span>
-          </button>
-          <button type="button" data-tv="refresh" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low">
-            <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg">refresh</span>
-            </div>
-            <span class="font-label text-label-md text-light-on-surface">Muat Ulang</span>
-          </button>
-          <button type="button" data-k="fullscreen" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low">
-            <div class="w-12 h-12 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg">fullscreen</span>
-            </div>
-            <span class="font-label text-label-md text-light-on-surface">Layar Penuh</span>
-          </button>
-          <button type="button" data-k="captions" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-surface-container-low">
-            <div class="w-12 h-12 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg">subtitles</span>
-            </div>
-            <span class="font-label text-label-md text-light-on-surface">Subtitle</span>
-          </button>
-          <button type="button" data-tv="stop" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-sm hover:bg-light-error-container">
-            <div class="w-12 h-12 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
-              <span class="material-symbols-outlined text-title-lg">close</span>
-            </div>
-            <span class="font-label text-label-md text-light-on-surface">Tutup TV</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- 7. KONTROL MEDIA & TAYANGAN -->
-    <main data-view="media" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col justify-between gap-gutter-md safe-pb">
-      <h1 class="font-headline text-headline-md text-light-on-surface">Kontrol Media</h1>
-
-      <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex items-center gap-gutter-md">
-          <div class="w-16 h-16 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-lg">smart_display</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs min-w-0">
-            <span id="media-badge" class="font-label text-label-sm text-light-secondary uppercase">YouTube TV • Aktif</span>
-            <h2 id="media-title" class="font-headline text-title-lg text-light-on-surface truncate">PC TV</h2>
-            <p id="media-sub" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Volume PC: 50%</p>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
-            <span>VOLUME MASTER PC</span>
-            <span id="vol-pct" class="tabular-nums">50%</span>
-          </div>
-          <input id="vol-slider" type="range" min="0" max="100" value="50" class="w-full accent-light-primary cursor-pointer">
-        </div>
-
-        <div class="flex items-center justify-center gap-gutter-md pt-gutter-xs">
-          <button type="button" data-k="prev" aria-label="Video Sebelumnya" class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg">skip_previous</span>
-          </button>
-          <button type="button" data-k="seekback" aria-label="Mundur 10 detik" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg">replay_10</span>
-          </button>
-          <button type="button" data-k="play" aria-label="Putar atau Jeda" class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-primary-container active:scale-95">
-            <span class="material-symbols-outlined text-headline-lg">play_pause</span>
-          </button>
-          <button type="button" data-k="seekfwd" aria-label="Maju 10 detik" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg">forward_10</span>
-          </button>
-          <button type="button" data-k="next" aria-label="Video Berikutnya" class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-title-lg">skip_next</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-2 gap-gutter-sm">
-        <button type="button" data-k="captions" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant py-3 px-gutter-md flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg">subtitles</span>
-          <span class="font-label text-label-md">Teks Layar</span>
-        </button>
-        <button type="button" data-k="mute" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant py-3 px-gutter-md flex items-center justify-center gap-gutter-xs text-light-on-surface hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg">volume_off</span>
-          <span class="font-label text-label-md">Bisukan Audio</span>
-        </button>
-      </section>
-
-      <section>
-        <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-body text-title-md text-light-on-surface">Matikan PC setelah 30 menit</span>
-            <span id="media-sleep-sub" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Ketuk sakelar untuk aktifkan timer cepat.</span>
-          </div>
-          <button id="media-sleep-sw" type="button" role="switch" aria-checked="false" class="sw-btn"></button>
-        </div>
-      </section>
-    </main>
-
-    <!-- 8. PERANGKAT TV -->
-    <main data-view="perangkat" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col gap-gutter-lg pb-gutter-xl">
-      <section class="flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-md text-light-on-surface-variant">PERANGKAT SAAT INI</span>
-        <article class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-secondary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-title-lg">tv</span>
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <h2 id="dev-name" class="font-title text-title-md">PC TV</h2>
-              <span id="dev-net" class="font-body text-body-md tabular-nums">192.168.1.4:8008</span>
-            </div>
-          </div>
-          <span class="material-symbols-outlined text-title-lg">check_circle</span>
-        </article>
-      </section>
-
-      <section class="flex flex-col gap-gutter-xs">
-        <label for="rename-input" class="font-label text-label-md text-light-on-surface-variant">UBAH NAMA CAST TV</label>
-        <div class="flex gap-gutter-sm">
-          <input id="rename-input" type="text" class="flex-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-          <button id="rename-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary px-5 font-label text-label-md hover:bg-light-primary-container">Simpan</button>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-md text-light-on-surface-variant">PILIH MONITOR TAMPILAN</span>
-        <div id="dev-monitors" class="flex flex-col gap-gutter-sm"></div>
-      </section>
-
-      <div class="mt-auto grid grid-cols-2 gap-gutter-sm">
-        <button type="button" data-tv="launch" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-4 py-3.5 font-label text-label-lg hover:bg-light-primary-container">
-          <span class="material-symbols-outlined text-title-lg">refresh</span>
-          <span>Buka Ulang TV</span>
-        </button>
-        <button id="dev-off" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-light-error text-light-error px-4 py-3.5 font-label text-label-lg hover:bg-light-error-container">
-          <span class="material-symbols-outlined text-title-lg">power_settings_new</span>
-          <span>Matikan PC</span>
-        </button>
-      </div>
-    </main>
-
-    <!-- 9. RIWAYAT & HEMAT DAYA -->
-    <main data-view="riwayat" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col gap-gutter-lg pb-gutter-xl">
-      <section class="grid grid-cols-2 gap-gutter-sm items-stretch">
-        <article class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex flex-col justify-between gap-gutter-xs">
-          <span class="material-symbols-outlined text-title-lg">bolt</span>
-          <p id="stat-hours" class="font-mono text-headline-lg tabular-nums">0 mnt</p>
-          <span class="font-body text-body-md">Total timer otomatis dijalankan</span>
-        </article>
-        <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
-          <span class="material-symbols-outlined text-title-lg text-light-primary">eco</span>
-          <p id="stat-count" class="font-mono text-headline-lg text-light-on-surface tabular-nums">0 kali</p>
-          <span class="font-body text-body-md text-light-on-surface-variant">Riwayat aksi daya tercatat</span>
-        </article>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <span class="font-label text-label-md text-light-on-surface-variant">CATATAN EKSEKUSI TERAKHIR</span>
-        <div id="history-list" class="flex flex-col gap-gutter-sm"></div>
-      </section>
-    </main>
-
-    <!-- 10. PENGATURAN REMOTE -->
-    <main data-view="pengaturan" hidden class="px-page-margin py-gutter-sm flex-1 flex flex-col gap-gutter-lg pb-gutter-xl">
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 class="font-label text-label-md text-light-on-surface-variant">KONTROL &amp; TAMPILAN</h2>
-        <div class="flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-body text-title-md text-light-on-surface">Tema Gelap (Dark Mode)</span>
-              <span class="font-body text-body-md text-light-on-surface-variant">Nyaman untuk menonton di ruangan gelap.</span>
-            </div>
-            <button data-set="dark" type="button" role="switch" aria-checked="false" class="sw-btn"></button>
-          </div>
-          <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-body text-title-md text-light-on-surface">Getaran taktil tombol</span>
-              <span class="font-body text-body-md text-light-on-surface-variant">Umpan balik getar saat menekan tombol (bila didukung).</span>
-            </div>
-            <button data-set="haptic" type="button" role="switch" aria-checked="true" class="sw-btn"></button>
-          </div>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 class="font-label text-label-md text-light-on-surface-variant">JADWAL &amp; KONEKSI</h2>
-        <div class="flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-body text-title-md text-light-on-surface">Peringatan sebelum mati</span>
-              <span class="font-body text-body-md text-light-on-surface-variant">Tampilkan banner tunda 1 menit sebelum PC mati.</span>
-            </div>
-            <button data-set="warn_before_off" type="button" role="switch" aria-checked="true" class="sw-btn"></button>
-          </div>
-          <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-body text-title-md text-light-on-surface">Sinkron otomatis</span>
-              <span class="font-body text-body-md text-light-on-surface-variant">Perbarui status volume &amp; countdown tiap 3 detik.</span>
-            </div>
-            <button data-set="auto_reconnect" type="button" role="switch" aria-checked="true" class="sw-btn"></button>
-          </div>
-        </div>
-      </section>
-
-      <section class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
-        <button type="button" data-tv="stop" class="w-full rounded-full border border-light-error text-light-error py-3 font-label text-label-lg hover:bg-light-error-container">
-          Tutup Jendela YouTube TV
-        </button>
-      </section>
-    </main>
-
-    <!-- 60s Pre-Shutdown Warning Banner -->
-    <div id="warn-banner" hidden class="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-28px)] max-w-md z-40 rounded-lg bg-light-error text-light-on-error px-gutter-md py-3 shadow-lg flex items-center justify-between gap-gutter-sm">
-      <div class="min-w-0">
-        <p class="font-label text-label-md">PC akan mati sebentar lagi</p>
-        <p id="warn-sub" class="font-mono text-label-sm tabular-nums">00:59</p>
-      </div>
-      <div class="flex items-center gap-gutter-xs shrink-0">
-        <button id="warn-ext" type="button" class="rounded-full bg-light-on-error text-light-error px-3 py-1 font-label text-label-sm">+15m</button>
-        <button id="warn-can" type="button" class="rounded-full border border-light-on-error px-3 py-1 font-label text-label-sm">Batal</button>
-      </div>
-    </div>
-
-    <!-- Toast Feedback -->
-    <div id="toast" hidden class="fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-on-surface text-light-surface px-4 py-2 font-label text-label-md shadow-lg"></div>
-
-    <!-- Power Action Modal -->
-    <div id="power-modal" hidden class="fixed inset-0 z-50 bg-black/50 flex items-end justify-center p-4">
-      <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between pb-1">
-          <h2 class="font-headline text-title-lg text-light-on-surface">Kontrol Daya</h2>
-          <button id="pm-close" type="button" class="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface">
-            <span class="material-symbols-outlined text-title-lg">close</span>
-          </button>
-        </div>
-        <button id="pm-toggle-tv" type="button" class="w-full rounded-full bg-light-secondary-container text-light-on-secondary-container py-3 font-label text-label-lg">Buka / Tutup YouTube TV</button>
-        <button id="pm-timer30" type="button" class="w-full rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface py-3 font-label text-label-lg">Jadwalkan Mati 30 Menit</button>
-        <button id="pm-off" type="button" class="w-full rounded-full bg-light-error text-light-on-error py-3 font-label text-label-lg">Matikan PC Sekarang</button>
-      </div>
-    </div>
-
-    <!-- Shared 3-Tab Bottom Navigation -->
-    <nav id="bottom-nav" aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin pt-gutter-sm safe-nav">
-      <div class="grid grid-cols-3 gap-gutter-sm">
-        <button type="button" data-go="remote" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-full">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings_remote</span>
-          <span class="font-label text-label-md">Remote</span>
-        </button>
-        <button type="button" data-go="jadwal" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-full">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
-          <span class="font-label text-label-md">Jadwal</span>
-        </button>
-        <button type="button" data-go="media" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-full">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
-          <span class="font-label text-label-md">Media</span>
-        </button>
-      </div>
+    <!-- Floating Translucent Utility Dock -->
+    <nav class="dock" aria-label="Alat Tambahan">
+      <button type="button" data-k="prev" aria-label="Video Sebelumnya">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        <span>Prev</span>
+      </button>
+      <button type="button" data-k="next" aria-label="Video Berikutnya">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        <span>Next</span>
+      </button>
+      <button type="button" data-k="captions" aria-label="Teks Layar">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M9 10a2 2 0 1 0 0 4"/><path d="M15 10a2 2 0 1 0 0 4"/></svg>
+        <span>CC</span>
+      </button>
+      <button type="button" data-sheet="tv" aria-label="Monitor dan Layar">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Layar</span>
+      </button>
+      <button type="button" data-sheet="settings" aria-label="Pengaturan">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Setelan</span>
+      </button>
     </nav>
   </div>
+</main>
+
+<!-- 60s Pre-Shutdown Banner -->
+<div id="warn-bar" hidden class="warn-bar">
+  <div><b style="display:block;font-size:0.875rem">PC akan mati sebentar lagi</b><span id="warn-sub" style="font-size:0.75rem;font-variant-numeric:tabular-nums">00:59</span></div>
+  <div style="display:flex;gap:6px">
+    <button id="warn-ext" type="button" class="mini" style="background:#FFF;color:var(--red)">+15m</button>
+    <button id="warn-can" type="button" class="mini" style="background:rgba(255,255,255,0.22);color:#FFF">Batal</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" hidden class="toast"></div>
+
+<!-- Unified Interruptible Draggable iOS Sheet -->
+<div id="scrim" class="scrim"></div>
+<aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div id="sheet-drag" class="sheet-drag">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Panel</h2>
+      <button id="sheet-close" type="button" class="mini">Selesai</button>
+    </div>
+  </div>
+
+  <div class="sheet-body">
+    <!-- SHEET: POWER -->
+    <div data-pane="power" hidden style="display:flex;flex-direction:column;gap:10px">
+      <button id="pm-toggle" type="button" class="btn-block btn-blue">Tutup Jendela YouTube TV</button>
+      <button id="pm-30" type="button" class="btn-block">Jadwalkan Mati 30 Menit</button>
+      <button id="pm-off" type="button" class="btn-block btn-red">Matikan PC Sekarang</button>
+    </div>
+
+    <!-- SHEET: TV / MONITORS / SOURCES -->
+    <div data-pane="tv" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div class="group">
+        <div class="row">
+          <div><b id="dev-name">PC TV</b><small id="dev-net" style="font-variant-numeric:tabular-nums">192.168.1.4:8008</small></div>
+          <span id="dev-state" style="font-size:0.75rem;font-weight:600;color:var(--green)">Aktif</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="lbl-sm">Monitor Layar PC</p>
+        <div id="mon-grid" class="grid-2"></div>
+      </div>
+
+      <div>
+        <p class="lbl-sm">Mode Tampilan</p>
+        <div class="grid-3">
+          <button type="button" data-tv="launch" class="tile">YouTube TV</button>
+          <button type="button" data-tv="web" class="tile">YouTube Web</button>
+          <button type="button" data-tv="refresh" class="tile">Muat Ulang</button>
+          <button type="button" data-k="fullscreen" class="tile">Layar Penuh</button>
+          <button type="button" data-k="captions" class="tile">Subtitle</button>
+          <button type="button" data-tv="stop" class="tile" style="color:var(--red)">Tutup TV</button>
+        </div>
+      </div>
+
+      <div>
+        <p class="lbl-sm">Ubah Nama Cast TV</p>
+        <div style="display:flex;gap:8px">
+          <input id="rename-in" type="text" class="ios-in" style="flex:1">
+          <button id="rename-btn" type="button" class="btn-block btn-blue" style="width:auto;padding:0 18px">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHEET: KEYBOARD & VOICE -->
+    <div data-pane="kb" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:8px">
+        <input id="kb-in" type="text" placeholder="Ketik ke kolom cari TV..." class="ios-in" style="flex:1">
+        <button id="kb-send" type="button" class="btn-block btn-blue" style="width:auto;padding:0 18px">Kirim</button>
+      </div>
+      <div class="grid-2">
+        <button type="button" data-k="search" class="btn-block" style="height:42px;font-size:0.8125rem">Buka Kolom Cari</button>
+        <button type="button" data-k="backspace" class="btn-block" style="height:42px;font-size:0.8125rem">Hapus Karakter</button>
+      </div>
+      <div>
+        <p class="lbl-sm">Pencarian Terakhir</p>
+        <div id="search-chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+      <div class="group" style="padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <button id="mic-btn" type="button" class="btn-blue" style="width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center" aria-label="Perintah Suara">
+          <svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </button>
+        <b id="mic-title" style="font-size:0.9375rem">Ketuk untuk Bicara</b>
+        <small id="mic-desc" style="color:var(--ink-2);max-width:260px">Ucapkan pencarian atau perintah, atau pakai tombol 🎙️ di keyboard iPhone.</small>
+      </div>
+    </div>
+
+    <!-- SHEET: SLEEP TIMER, SCHEDULES & HISTORY -->
+    <div data-pane="sleep" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div class="sleep-hero">
+        <div>
+          <span id="hero-badge" style="font-size:0.75rem;font-weight:600;color:var(--indigo)">Timer Nonaktif</span>
+          <p id="hero-clock" class="clock-big">00:00:00</p>
+          <small id="hero-desc" style="color:var(--ink-2)">Pilih durasi di bawah untuk matikan PC otomatis</small>
+        </div>
+        <div id="hero-acts" hidden style="display:flex;gap:8px">
+          <button id="btn-ext15" type="button" class="mini" style="background:var(--surface);color:var(--ink)">+15 menit</button>
+          <button id="btn-can" type="button" class="mini" style="background:rgba(255,69,58,0.2);color:var(--red)">Batalkan</button>
+        </div>
+      </div>
+
+      <div>
+        <p class="lbl-sm">Timer Cepat</p>
+        <div class="grid-4">
+          <button type="button" data-preset="15" class="tile">15 mnt</button>
+          <button type="button" data-preset="30" class="tile">30 mnt</button>
+          <button type="button" data-preset="60" class="tile">1 jam</button>
+          <button type="button" data-preset="120" class="tile">2 jam</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-right:6px">
+          <p class="lbl-sm">Jadwal Rutin</p>
+          <button id="toggle-new-sched" type="button" style="font-size:0.75rem;font-weight:600;color:var(--accent)">+ Buat Baru</button>
+        </div>
+        <div id="sched-list" class="group"></div>
+      </div>
+
+      <!-- Inline Create Schedule Drawer -->
+      <div id="new-sched-box" hidden style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
+        <div class="group" style="padding:12px">
+          <div class="picker">
+            <div class="picker-col">
+              <button type="button" data-pick="h+" class="mini">▲</button>
+              <div id="pick-h" class="picker-val">23</div>
+              <button type="button" data-pick="h-" class="mini">▼</button>
+            </div>
+            <span class="clock-big">:</span>
+            <div class="picker-col">
+              <button type="button" data-pick="m+" class="mini">▲</button>
+              <div id="pick-m" class="picker-val">00</div>
+              <button type="button" data-pick="m-" class="mini">▼</button>
+            </div>
+          </div>
+        </div>
+        <input id="new-name" type="text" value="Tidur Malam" class="ios-in" placeholder="Nama jadwal">
+        <div id="day-chips" class="day-7"></div>
+        <div class="group">
+          <div class="row"><div><b>Redupkan volume</b><small>Kecilkan suara 60 dtk sebelum mati</small></div><button id="new-fade" type="button" role="switch" aria-checked="true" class="ios-sw"></button></div>
+          <div class="row"><div><b>Peringatan di HP</b><small>Banner tunda 1 menit sebelumnya</small></div><button id="new-notify" type="button" role="switch" aria-checked="true" class="ios-sw"></button></div>
+        </div>
+        <button id="save-sched" type="button" class="btn-block btn-blue">Simpan Jadwal</button>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;padding-right:6px">
+          <p class="lbl-sm">Riwayat Daya</p>
+          <span id="stat-sum" style="font-size:0.75rem;color:var(--ink-2);font-variant-numeric:tabular-nums">0 mnt</span>
+        </div>
+        <div id="hist-list" class="group"></div>
+      </div>
+    </div>
+
+    <!-- SHEET: SETTINGS -->
+    <div data-pane="settings" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div class="group">
+        <div class="row"><div><b>Tema Gelap</b><small>OLED hitam pekat untuk ruangan redup</small></div><button data-set="dark" type="button" role="switch" aria-checked="true" class="ios-sw"></button></div>
+        <div class="row"><div><b>Getaran Taktil</b><small>Umpan balik getar saat menekan</small></div><button data-set="haptic" type="button" role="switch" aria-checked="true" class="ios-sw"></button></div>
+        <div class="row"><div><b>Peringatan Sebelum Mati</b><small>Banner tunda 60 detik sebelum PC mati</small></div><button data-set="warn_before_off" type="button" role="switch" aria-checked="true" class="ios-sw"></button></div>
+        <div class="row"><div><b>Sinkron Otomatis</b><small>Perbarui volume &amp; timer tiap 3 detik</small></div><button data-set="auto_reconnect" type="button" role="switch" aria-checked="true" class="ios-sw"></button></div>
+      </div>
+      <button type="button" data-tv="stop" class="btn-block btn-soft-red">Tutup Jendela YouTube TV</button>
+    </div>
+  </div>
+</aside>
 
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const HDR = { "X-Remote": "1" };
 const DAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
-const MAIN_TABS = new Set(["remote", "jadwal", "media"]);
-const SUB_META = {
-  touchpad: ["Touchpad & Gestur", () => state?.tv_name || "PC TV", "Mode D-Pad", "gamepad", "remote", "arrow_back"],
-  "buat-jadwal": ["Buat Jadwal Mati", () => state?.tv_name || "PC TV", "", "", "jadwal", "close"],
-  keyboard: ["Keyboard & Suara", "Ketik langsung ke TV", "", "", "remote", "arrow_back"],
-  sumber: ["Aplikasi & Sumber", () => state?.tv_name || "PC TV", "", "", "remote", "arrow_back"],
-  perangkat: ["Perangkat TV", () => `Wi-Fi ${state?.ip || ""}`, "", "", "remote", "arrow_back"],
-  riwayat: ["Riwayat & Hemat Daya", "Ringkasan Jadwal Mati", "", "", "jadwal", "arrow_back"],
-  pengaturan: ["Pengaturan Remote", "Preferensi & Tampilan", "", "", "remote", "arrow_back"],
-};
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TITLES = { power: "Kontrol Daya", tv: "Perangkat & Layar", kb: "Cari & Suara", sleep: "Timer & Jadwal", settings: "Pengaturan" };
 
-let state = null;
-let view = "remote";
-let touchCursorMode = false;
-let draggingVol = false;
-let pickH = 23, pickM = 0;
-let pickDays = new Set([0, 1, 2, 3, 4]);
-let newFade = true, newNotify = true;
+// Apple WWDC fluid motion math: spring oscillator, momentum projection, rubber-band.
+const project = (v, decel = 0.995) => (v / 1000) * decel / (1 - decel);
+const rubberband = (over, dim, c = 0.55) => (over * dim * c) / (dim + c * Math.abs(over));
+
+function makeSpring(init, onUpdate, dr = 1.0, resp = 0.34) {
+  let pos = init, vel = 0, target = init, raf = 0, last = 0;
+  const step = now => {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+    const w = (2 * Math.PI) / resp;
+    vel += (-w * w * (pos - target) - 2 * dr * w * vel) * dt;
+    pos += vel * dt;
+    onUpdate(pos);
+    if (Math.abs(pos - target) < 0.002 && Math.abs(vel) < 0.01) {
+      pos = target; vel = 0; raf = 0; onUpdate(pos); return;
+    }
+    raf = requestAnimationFrame(step);
+  };
+  return {
+    get value() { return pos; },
+    stop() { cancelAnimationFrame(raf); raf = 0; vel = 0; },
+    set(v) { this.stop(); pos = target = v; onUpdate(pos); },
+    to(t, v = null, d = dr, r = resp) {
+      target = t;
+      if (REDUCED) return this.set(t);
+      dr = d; resp = r;
+      if (v !== null) vel = v;
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    },
+  };
+}
+
+let state = null, cursorMode = false, draggingVol = false, activePane = null;
+let pickH = 23, pickM = 0, pickDays = new Set([0, 1, 2, 3, 4]), newFade = true, newNotify = true;
 let toastTimer;
-const domCache = {};
+const cache = {};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
 }
-
-function renderSwitch(el, on) {
-  el.setAttribute("aria-checked", String(on));
-  el.className = "sw-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors " +
-    (on ? "bg-light-secondary" : "bg-light-surface-container-highest border border-light-outline-variant");
-  el.innerHTML = `<span class="pointer-events-none inline-block h-5 w-5 rounded-full transition-transform ${
-    on ? "translate-x-6 bg-light-on-secondary" : "translate-x-0.5 bg-light-on-surface-variant"}"></span>`;
-}
-
-function haptic() {
-  if (state?.settings?.haptic !== false) navigator.vibrate?.(8);
-}
+const haptic = () => { if (state?.settings?.haptic !== false) navigator.vibrate?.(8); };
 
 async function api(path, body) {
   const opt = { method: body === undefined && path === "/state" ? "GET" : "POST", headers: { ...HDR } };
-  if (body != null) {
-    opt.headers["Content-Type"] = "application/json";
-    opt.body = JSON.stringify(body);
-  }
+  if (body != null) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
   const r = await fetch(path, opt);
   if (!r.ok && r.status !== 409) throw new Error(r.status);
   return r;
 }
+const sendKey = k => { haptic(); return api("/key/" + k).catch(() => toast("PC tidak terhubung")); };
 
-const sendKey = k => {
-  haptic();
-  return api("/key/" + k).catch(() => toast("PC tidak terhubung"));
-};
+// Unified Interruptible Draggable iOS Sheet (1:1 grab + momentum + depth scale)
+const sheetEl = $("#sheet"), scrimEl = $("#scrim"), stageEl = $("#stage");
+const sheetH = () => Math.max(260, sheetEl.offsetHeight || 360);
+const sheetSp = makeSpring(1, p => {
+  const h = sheetH();
+  sheetEl.style.transform = `translate3d(-50%, ${p * h}px, 0)`;
+  const vis = Math.max(0, Math.min(1, 1 - p));
+  scrimEl.style.opacity = vis;
+  scrimEl.classList.toggle("open", vis > 0.02);
+  stageEl.style.transform = vis > 0.005 ? `scale(${1 - vis * 0.055})` : "";
+  stageEl.style.borderRadius = vis > 0.005 ? `${vis * 24}px` : "";
+}, 0.88, 0.34);
 
-function go(next, opts = {}) {
-  view = next;
-  $$("[data-view]").forEach(el => { el.hidden = el.dataset.view !== next; });
-  const isMain = MAIN_TABS.has(next);
-  $("#shell-header").hidden = !isMain;
-  $("#bottom-nav").hidden = !isMain;
-  $("#sub-header").hidden = isMain;
-  if (!isMain) {
-    const [title, sub, actTxt, actIcon, backTarget, backIcon] = SUB_META[next];
-    $("#sub-title").textContent = title;
-    $("#sub-subtitle").textContent = typeof sub === "function" ? sub() : sub;
-    $("#sub-back-icon").textContent = backIcon;
-    $("#sub-back").onclick = () => go(backTarget);
-    $("#sub-action").hidden = !actTxt;
-    if (actTxt) {
-      $("#sub-action-text").textContent = actTxt;
-      $("#sub-action-icon").textContent = actIcon;
-      $("#sub-action").onclick = () => go(backTarget);
-    }
-  }
-  $$(".nav-tab").forEach(b => {
-    const active = b.dataset.go === next;
-    b.className = "nav-tab flex flex-col items-center justify-center gap-gutter-xs py-1 rounded-full " +
-      (active ? "bg-light-surface-variant text-light-primary" : "text-light-on-surface-variant hover:text-light-on-surface");
-    b.querySelector(".material-symbols-outlined").style.fontVariationSettings = active ? "'FILL' 1" : "'FILL' 0";
+function openSheet(pane, opts = {}) {
+  activePane = pane;
+  $("#sheet-title").textContent = TITLES[pane] || "Panel";
+  $$("[data-pane]").forEach(el => { el.hidden = el.dataset.pane !== pane; });
+  sheetSp.to(0, null, 0.88, 0.34);
+  if (opts.focus) setTimeout(() => $("#kb-in").focus(), 160);
+}
+function closeSheet(v = 0) { activePane = null; sheetSp.to(1, v, 1.0, 0.3); }
+
+(() => {
+  const handle = $("#sheet-drag");
+  let sy = 0, sp = 0, pts = [], dragging = false;
+  handle.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    handle.setPointerCapture(e.pointerId);
+    sheetSp.stop();
+    dragging = true; sy = e.clientY; sp = sheetSp.value;
+    pts = [[e.clientY, performance.now()]];
   });
-  if (opts.focusInput) setTimeout(() => $("#kb-input").focus(), 120);
-  if (opts.voiceAuto) setTimeout(() => startVoice(), 150);
-}
+  handle.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const h = sheetH();
+    let p = sp + (e.clientY - sy) / h;
+    if (p < 0) p = rubberband(p * h, h * 0.45) / h;
+    sheetSp.set(p);
+    pts.push([e.clientY, performance.now()]);
+    if (pts.length > 5) pts.shift();
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    const h = sheetH();
+    const first = pts[0], last = pts[pts.length - 1];
+    const dt = Math.max(16, last[1] - first[1]);
+    const velPx = ((last[0] - first[0]) / dt) * 1000;
+    const projY = sheetSp.value * h + project(velPx, 0.994);
+    if (projY > h * 0.36) closeSheet(velPx / h);
+    else sheetSp.to(0, velPx / h, 0.82, 0.34);
+  };
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+  scrimEl.onclick = () => closeSheet();
+  $("#sheet-close").onclick = () => closeSheet();
+})();
 
-function fmtHMS(sec) {
-  const h = String(Math.floor(sec / 3600)).padStart(2, "0");
-  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-  const s = String(sec % 60).padStart(2, "0");
-  return `${h}:${m}:${s}`;
-}
+// Hero Edge-to-Edge Touchpad (2D independent springs + swipe/tap + PC cursor)
+(() => {
+  const pad = $("#pad"), ret = $("#reticle"), st = $("#pad-status"), sub = $("#pad-sub");
+  let rx = 0, ry = 0;
+  const paintRet = () => { ret.style.transform = `translate3d(${rx}px, ${ry}px, 0)`; };
+  const spX = makeSpring(0, v => { rx = v; paintRet(); }, 0.8, 0.3);
+  const spY = makeSpring(0, v => { ry = v; paintRet(); }, 0.8, 0.3);
+  const pts = new Map();
+  let sx = 0, sy = 0, lx = 0, ly = 0, moved = false, held = false, maxF = 0, hold = null;
+  let accX = 0, accY = 0, accS = 0, flush = null;
+  const flushMouse = () => {
+    flush = null;
+    if (accS) { api("/mouse", { action: "scroll", dy: accS }); accS = 0; }
+    else if (accX || accY) { api("/mouse", { action: "move", dx: accX, dy: accY }); accX = 0; accY = 0; }
+  };
 
-function fmtTarget(at) {
-  const d = new Date(at * 1000);
-  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-}
+  $("#pad-mode").onclick = () => {
+    haptic();
+    cursorMode = !cursorMode;
+    $("#pad-mode").textContent = cursorMode ? "Kursor PC" : "Gestur";
+    $("#pad-mode").classList.toggle("cursor", cursorMode);
+    st.textContent = cursorMode ? "Geser untuk gerakkan mouse" : "Usap atau ketuk OK";
+    sub.textContent = cursorMode ? "2 jari gulir · tahan klik kanan" : "2 jari kembali · tahan untuk aksi";
+  };
+
+  pad.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    pad.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    ret.classList.add("show");
+    if (pts.size === 1) {
+      sx = lx = e.clientX; sy = ly = e.clientY;
+      moved = false; held = false; maxF = 1;
+      spX.stop(); spY.stop();
+      clearTimeout(hold);
+      hold = setTimeout(() => {
+        if (!moved && pts.size === 1) {
+          held = true; moved = true;
+          st.textContent = cursorMode ? "Klik Kanan" : "Kembali";
+          cursorMode ? api("/mouse", { action: "rclick" }) : sendKey("back");
+        }
+      }, 480);
+    } else { maxF = Math.max(maxF, pts.size); clearTimeout(hold); }
+  });
+
+  pad.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    lx = e.clientX; ly = e.clientY;
+    spX.set(rubberband(e.clientX - sx, 110, 0.65));
+    spY.set(rubberband(e.clientY - sy, 110, 0.65));
+    if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) { moved = true; clearTimeout(hold); }
+    if (cursorMode && moved) {
+      if (pts.size >= 2) accS += Math.round(dy * -4);
+      else { accX += Math.round(dx * 1.8); accY += Math.round(dy * 1.8); }
+      if (!flush) flush = setTimeout(flushMouse, 40);
+    }
+  });
+
+  const end = e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    clearTimeout(hold);
+    if (pts.size > 0) return;
+    ret.classList.remove("show");
+    spX.to(0, null, 0.8, 0.3);
+    spY.to(0, null, 0.8, 0.3);
+    if (held) return;
+    if (cursorMode) { if (!moved && maxF === 1) { st.textContent = "Klik"; api("/mouse", { action: "click" }); } return; }
+    const tx = e.clientX - sx, ty = e.clientY - sy;
+    if (maxF >= 2 && !moved) { st.textContent = "Kembali"; sendKey("back"); return; }
+    if (Math.max(Math.abs(tx), Math.abs(ty)) < 26) { st.textContent = "OK"; sendKey("ok"); return; }
+    const k = Math.abs(tx) > Math.abs(ty) ? (tx > 0 ? "right" : "left") : (ty > 0 ? "down" : "up");
+    st.textContent = { up: "Atas", down: "Bawah", left: "Kiri", right: "Kanan" }[k];
+    sendKey(k);
+  };
+  pad.addEventListener("pointerup", end);
+  pad.addEventListener("pointercancel", e => { pts.delete(e.pointerId); clearTimeout(hold); spX.to(0); spY.to(0); ret.classList.remove("show"); });
+})();
+
+// Control Center Fluid Volume Bar (1:1 tracking + rubber-band stretch past 0%/100%)
+(() => {
+  const bar = $("#cc-vol"), fill = $("#cc-fill"), lbl = $("#cc-lbl");
+  const overSp = makeSpring(0, over => {
+    const sx = 1 + Math.abs(over) * 0.045, sy = 1 - Math.abs(over) * 0.065, tx = over * 9;
+    bar.style.transform = Math.abs(over) > 0.001 ? `translate3d(${tx}px,0,0) scale(${sx},${sy})` : "";
+  }, 0.78, 0.3);
+  let lastSent = 0, tmr = null, cur = 50;
+  function paint(p) {
+    cur = Math.max(0, Math.min(100, Math.round(p)));
+    fill.style.width = cur + "%";
+    lbl.textContent = cur + "%";
+    bar.setAttribute("aria-valuenow", cur);
+  }
+  function push(p) {
+    clearTimeout(tmr);
+    const now = performance.now();
+    if (now - lastSent > 55) { lastSent = now; api("/volume/" + p); }
+    else tmr = setTimeout(() => { lastSent = performance.now(); api("/volume/" + p); }, 55);
+  }
+  function track(e) {
+    const r = bar.getBoundingClientRect();
+    const raw = (e.clientX - r.left) / r.width;
+    paint(raw * 100);
+    push(cur);
+    overSp.set(raw < 0 ? rubberband(raw, 1) : raw > 1 ? rubberband(raw - 1, 1) : 0);
+  }
+  bar.addEventListener("pointerdown", e => { bar.setPointerCapture(e.pointerId); draggingVol = true; haptic(); track(e); });
+  bar.addEventListener("pointermove", e => { if (draggingVol) track(e); });
+  const end = () => { if (!draggingVol) return; draggingVol = false; overSp.to(0, null, 0.76, 0.32); api("/volume/" + cur).then(refreshState); };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  window._setVol = (v, m) => {
+    if (draggingVol) return;
+    fill.style.width = (m ? 0 : v) + "%";
+    lbl.textContent = m ? "BISU" : v + "%";
+    bar.setAttribute("aria-valuenow", v);
+    $("#mute-btn").classList.toggle("muted", !!m);
+  };
+})();
+
+// State & Countdown
+const fmtHMS = s => [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(n => String(n).padStart(2, "0")).join(":");
+const fmtClk = at => { const d = new Date(at * 1000); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 
 function renderCountdown() {
   const sh = state?.shutdown;
   const active = sh && sh.active && sh.at > Date.now() / 1000;
   const rem = active ? Math.max(0, Math.round(sh.at - Date.now() / 1000)) : 0;
-  $("#hdr-timer").textContent = active ? fmtTarget(sh.at) : "Timer";
-  if (active) {
-    $("#pill-title").textContent = sh.label || "Mati otomatis aktif";
-    $("#pill-sub").textContent = `${Math.ceil(rem / 60)} mnt lagi • Pukul ${fmtTarget(sh.at)}`;
-    $("#pill-btn").textContent = "+15m";
-    $("#pill-btn").onclick = () => api("/power/extend/15").then(refreshState).then(() => toast("Ditambah 15 menit"));
-    $("#hero-badge").textContent = "Timer Berjalan";
-    $("#hero-clock").textContent = fmtHMS(rem);
-    $("#hero-desc").textContent = `PC mati pukul ${fmtTarget(sh.at)} (${sh.label || "Timer"})`;
-    $("#hero-actions").hidden = false;
-  } else {
-    $("#pill-title").textContent = "Mati otomatis nonaktif";
-    $("#pill-sub").textContent = "Ketuk untuk pasang timer PC";
-    $("#pill-btn").textContent = "Atur";
-    $("#pill-btn").onclick = () => go("jadwal");
-    $("#hero-badge").textContent = "Timer Nonaktif";
-    $("#hero-clock").textContent = "00:00:00";
-    $("#hero-desc").textContent = "Pilih preset di bawah untuk mematikan PC otomatis";
-    $("#hero-actions").hidden = true;
-  }
-  const sw = $("#media-sleep-sw");
-  if (sw) renderSwitch(sw, !!active);
-  $("#media-sleep-sub").textContent = active
-    ? `Aktif • PC mati pukul ${fmtTarget(sh.at)}`
-    : "Ketuk sakelar untuk matikan PC dalam 30 menit.";
-  const showWarn = active && rem > 0 && rem <= 60 && state?.settings?.warn_before_off !== false && sh.notify !== false;
-  $("#warn-banner").hidden = !showWarn;
-  if (showWarn) $("#warn-sub").textContent = `Mati dalam ${fmtHMS(rem)}`;
+  $("#hdr-timer").textContent = active ? fmtClk(sh.at) : "Tidur";
+  $("#hero-badge").textContent = active ? "Timer Berjalan" : "Timer Nonaktif";
+  $("#hero-clock").textContent = active ? fmtHMS(rem) : "00:00:00";
+  $("#hero-desc").textContent = active ? `PC mati pukul ${fmtClk(sh.at)} (${sh.label || "Timer"})` : "Pilih durasi di bawah untuk matikan PC otomatis";
+  $("#hero-acts").hidden = !active;
+  const warn = active && rem > 0 && rem <= 60 && state?.settings?.warn_before_off !== false && sh.notify !== false;
+  $("#warn-bar").hidden = !warn;
+  if (warn) $("#warn-sub").textContent = `Mati dalam ${fmtHMS(rem)}`;
 }
 
 function renderState() {
   if (!state) return;
-  document.documentElement.classList.toggle("dark", !!state.settings?.dark);
+  const dark = state.settings?.dark !== false;
+  document.documentElement.classList.toggle("dark", dark);
+  $('meta[name="theme-color"]').content = dark ? "#000000" : "#F2F2F7";
   $("#hdr-tv-name").textContent = state.tv_name;
-  $("#hdr-dot").className = "w-2 h-2 rounded-full " + (state.running ? "bg-light-secondary" : "bg-light-outline");
-  $("#media-badge").textContent = `${state.mode === "web" ? "YouTube Web" : "YouTube TV"} • ${state.running ? "Aktif" : "Berhenti"}`;
-  $("#media-title").textContent = state.tv_name;
-  $("#media-sub").textContent = state.muted ? "Audio dibisukan" : `Volume PC: ${state.volume}%`;
-  if (!draggingVol) {
-    $("#vol-pct").textContent = state.muted ? "BISU" : `${state.volume}%`;
-    $("#vol-slider").value = state.volume;
-  }
+  $("#hdr-dot").classList.toggle("live", !!state.running);
+  window._setVol(state.volume, state.muted);
   $("#dev-name").textContent = state.tv_name;
-  $("#dev-net").textContent = `${state.ip}:${state.port} • ${state.running ? "TV Aktif" : "TV Berhenti"}`;
-  if (document.activeElement !== $("#rename-input")) $("#rename-input").value = state.tv_name;
-  $("#pm-toggle-tv").textContent = state.running ? "Tutup Jendela YouTube TV" : "Buka YouTube TV";
+  $("#dev-net").textContent = `${state.ip}:${state.port}`;
+  $("#dev-state").textContent = state.running ? "Aktif" : "Siaga";
+  $("#dev-state").style.color = state.running ? "var(--green)" : "var(--ink-2)";
+  if (document.activeElement !== $("#rename-in")) $("#rename-in").value = state.tv_name;
+  $("#pm-toggle").textContent = state.running ? "Tutup Jendela YouTube TV" : "Buka YouTube TV";
 
-  // Monitors (skip DOM rebuild if unchanged so taps aren't interrupted by 3s poll)
   const monKey = JSON.stringify([state.screen_idx, state.monitors]);
-  if (domCache.mon !== monKey) {
-    domCache.mon = monKey;
-    const monHtml = state.monitors.map(m => {
+  if (cache.mon !== monKey) {
+    cache.mon = monKey;
+    $("#mon-grid").innerHTML = state.monitors.map(m => {
       const act = m.index === state.screen_idx;
-      return `<button type="button" data-mon="${m.index}" class="rounded-lg p-gutter-md flex items-center gap-gutter-sm text-left ${
-        act ? "bg-light-secondary-container text-light-on-secondary-container" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"}">
-        <span class="material-symbols-outlined text-headline-md">monitor</span>
-        <div class="flex flex-col"><span class="font-title text-title-md">Monitor ${m.index + 1}</span>
-        <span class="font-label text-label-sm">${m.w}×${m.h}${act ? " • Aktif" : m.primary ? " • Utama" : ""}</span></div></button>`;
+      return `<button type="button" data-mon="${m.index}" class="tile ${act ? "active" : ""}">
+        <b>Monitor ${m.index + 1}</b><small style="color:var(--ink-2)">${m.w}×${m.h}${act ? " · Aktif" : ""}</small></button>`;
     }).join("");
-    $("#monitor-grid").innerHTML = monHtml;
-    $("#dev-monitors").innerHTML = monHtml;
-    $$("[data-mon]").forEach(b => b.onclick = () => api("/monitor/" + b.dataset.mon).then(refreshState).then(() => toast("Pindah ke Monitor " + (+b.dataset.mon + 1))));
+    $$("[data-mon]").forEach(b => b.onclick = () => api("/monitor/" + b.dataset.mon).then(refreshState).then(() => { closeSheet(); toast("Monitor " + (+b.dataset.mon + 1)); }));
   }
 
-  // Schedules
-  $("#sched-count").textContent = `${state.schedules.length} jadwal`;
   const schedKey = JSON.stringify(state.schedules);
-  if (domCache.sched !== schedKey) {
-    domCache.sched = schedKey;
-    $("#sched-list").innerHTML = state.schedules.map(s => {
+  if (cache.sched !== schedKey) {
+    cache.sched = schedKey;
+    $("#sched-list").innerHTML = state.schedules.length ? state.schedules.map(s => {
       const days = s.days.length === 7 ? "Setiap hari" : s.days.map(d => DAYS[d]).join(", ") || "Sekali";
       const t = `${String(s.hour).padStart(2, "0")}:${String(s.minute).padStart(2, "0")}`;
-      return `<article class="rounded-lg ${s.enabled ? "bg-light-surface-container-lowest" : "bg-light-surface-container-low"} border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
-        <div class="flex flex-col gap-gutter-xs min-w-0">
-          <div class="flex items-baseline gap-gutter-sm">
-            <span class="font-mono text-mono-lg tabular-nums">${t}</span>
-            <span class="font-title text-title-md truncate">${esc(s.name)}</span>
-          </div>
-          <span class="font-body text-body-md text-light-on-surface-variant truncate">${days}${s.fade ? " • Redupkan suara" : ""}</span>
+      return `<div class="row">
+        <div style="min-width:0"><b style="font-variant-numeric:tabular-nums">${t} · ${esc(s.name)}</b><small>${days}${s.fade ? " · Redupkan suara" : ""}</small></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button type="button" data-del="${esc(s.id)}" aria-label="Hapus" style="color:var(--ink-3)">✕</button>
+          <button type="button" data-tog="${esc(s.id)}" role="switch" aria-checked="${!!s.enabled}" class="ios-sw"></button>
         </div>
-        <div class="flex items-center gap-gutter-sm">
-          <button type="button" data-del-sched="${esc(s.id)}" aria-label="Hapus jadwal" class="w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-error flex items-center justify-center">
-            <span class="material-symbols-outlined text-title-lg">delete</span>
-          </button>
-          <button type="button" data-tog-sched="${esc(s.id)}" class="sw-btn"></button>
-        </div>
-      </article>`;
-    }).join("");
-    state.schedules.forEach(s => renderSwitch($(`[data-tog-sched="${s.id}"]`), !!s.enabled));
-    $$("[data-tog-sched]").forEach(b => b.onclick = () => {
-      const cur = state.schedules.find(x => x.id === b.dataset.togSched);
-      api("/schedules", { op: "toggle", id: b.dataset.togSched, enabled: !cur?.enabled }).then(refreshState);
+      </div>`;
+    }).join("") : `<div class="row"><small>Belum ada jadwal rutin.</small></div>`;
+    $$("[data-tog]").forEach(b => b.onclick = () => {
+      const cur = state.schedules.find(x => x.id === b.dataset.tog);
+      api("/schedules", { op: "toggle", id: b.dataset.tog, enabled: !cur?.enabled }).then(refreshState);
     });
-    $$("[data-del-sched]").forEach(b => b.onclick = () => api("/schedules", { op: "delete", id: b.dataset.delSched }).then(refreshState));
+    $$("[data-del]").forEach(b => b.onclick = () => api("/schedules", { op: "delete", id: b.dataset.del }).then(refreshState));
   }
 
-  // Recent searches
-  const searchKey = JSON.stringify(state.searches);
-  if (domCache.search !== searchKey) {
-    domCache.search = searchKey;
-    $("#recent-searches").innerHTML = (state.searches.length ? state.searches : ["Lofi Radio", "4K HDR Nature"])
-      .map(q => `<button type="button" data-q="${esc(q)}" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md text-light-on-surface">${esc(q)}</button>`).join("");
-    $$("[data-q]").forEach(b => b.onclick = () => { $("#kb-input").value = b.dataset.q; sendText(); });
+  const sKey = JSON.stringify(state.searches);
+  if (cache.s !== sKey) {
+    cache.s = sKey;
+    $("#search-chips").innerHTML = (state.searches.length ? state.searches : ["Lofi Radio", "4K HDR Nature"])
+      .map(q => `<button type="button" data-q="${esc(q)}" class="pill" style="height:32px;font-size:0.8125rem">${esc(q)}</button>`).join("");
+    $$("[data-q]").forEach(b => b.onclick = () => { $("#kb-in").value = b.dataset.q; sendText(); });
   }
 
-  // History
   const mins = state.saved_mins || 0;
-  $("#stat-hours").textContent = mins >= 60 ? `${(mins / 60).toFixed(1)} jam` : `${mins} mnt`;
-  $("#stat-count").textContent = `${state.history.length} kali`;
-  const histKey = JSON.stringify(state.history);
-  if (domCache.hist !== histKey) {
-    domCache.hist = histKey;
-    $("#history-list").innerHTML = state.history.length ? state.history.map(h => `
-      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
-        <div class="flex items-center gap-gutter-sm min-w-0">
-          <span class="material-symbols-outlined text-title-lg ${h.status === "Berhasil" ? "text-light-secondary" : "text-light-on-surface-variant"}">${h.status === "Berhasil" ? "check_circle" : "cancel"}</span>
-          <div class="flex flex-col min-w-0">
-            <span class="font-title text-title-md truncate">${esc(h.title)}</span>
-            <span class="font-body text-body-md text-light-on-surface-variant truncate">${esc(h.ts)} • ${esc(h.detail)}</span>
-          </div>
-        </div>
-        <span class="font-label text-label-md ${h.status === "Berhasil" ? "text-light-secondary" : "text-light-on-surface-variant"} shrink-0">${esc(h.status)}</span>
-      </article>`).join("") : `<p class="font-body text-body-md text-light-on-surface-variant">Belum ada riwayat timer atau mati otomatis.</p>`;
+  $("#stat-sum").textContent = mins >= 60 ? `${(mins / 60).toFixed(1)} jam · ${state.history.length}×` : `${mins} mnt · ${state.history.length}×`;
+  const hKey = JSON.stringify(state.history);
+  if (cache.h !== hKey) {
+    cache.h = hKey;
+    $("#hist-list").innerHTML = state.history.length ? state.history.slice(0, 8).map(h => `
+      <div class="row"><div style="min-width:0"><b>${esc(h.title)}</b><small>${esc(h.ts)} · ${esc(h.detail)}</small></div>
+      <span style="font-size:0.75rem;font-weight:600;color:${h.status === "Berhasil" ? "var(--green)" : "var(--ink-2)"}">${esc(h.status)}</span></div>`).join("")
+      : `<div class="row"><small>Belum ada riwayat timer.</small></div>`;
   }
 
-  // Settings switches
-  $$("[data-set]").forEach(b => renderSwitch(b, !!state.settings?.[b.dataset.set]));
+  $$("[data-set]").forEach(b => b.setAttribute("aria-checked", String(!!state.settings?.[b.dataset.set])));
   renderCountdown();
 }
 
 async function refreshState() {
-  try {
-    state = await (await fetch("/state")).json();
-    renderState();
-  } catch { /* offline */ }
+  try { state = await (await fetch("/state")).json(); renderState(); } catch {}
 }
 
-// Button bindings
-$$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go, { focusInput: b.dataset.focusInput, voiceAuto: b.dataset.voiceAuto }));
+// Instant pointer-down bindings
+$$("[data-sheet]").forEach(b => b.onclick = () => { haptic(); openSheet(b.dataset.sheet, { focus: !!b.dataset.focus }); });
 
 $$("[data-k]").forEach(b => {
   let delay, rep;
-  const end = () => { clearTimeout(delay); clearInterval(rep); b.classList.remove("btn-on"); };
+  const end = () => { clearTimeout(delay); clearInterval(rep); b.classList.remove("on"); };
   b.addEventListener("pointerdown", e => {
-    e.preventDefault();
-    b.classList.add("btn-on");
-    sendKey(b.dataset.k);
-    if (b.hasAttribute("data-repeat")) delay = setTimeout(() => (rep = setInterval(() => sendKey(b.dataset.k), 120)), 400);
+    e.preventDefault(); b.classList.add("on"); sendKey(b.dataset.k);
+    if (b.hasAttribute("data-repeat")) delay = setTimeout(() => (rep = setInterval(() => sendKey(b.dataset.k), 120)), 380);
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => b.addEventListener(ev, end));
 });
 
 $$("[data-preset]").forEach(b => b.onclick = () => {
   const m = +b.dataset.preset;
-  const lbl = m >= 60 ? `${m / 60} jam` : `${m} menit`;
-  api("/power/in/" + m).then(refreshState).then(() => toast(`PC akan mati dalam ${lbl}`));
+  api("/power/in/" + m).then(refreshState).then(() => toast(`PC mati dalam ${m >= 60 ? m / 60 + " jam" : m + " menit"}`));
 });
+$$("[data-tv]").forEach(b => b.onclick = () => api("/tv/" + b.dataset.tv).then(refreshState).then(() => { closeSheet(); toast("Perintah TV dijalankan"); }));
 
-$$("[data-tv]").forEach(b => b.onclick = () => api("/tv/" + b.dataset.tv).then(refreshState).then(() => toast("Perintah TV dijalankan")));
-
-$("#btn-home-tv").onclick = () => sendKey("home");
-$("#btn-extend-15").onclick = () => api("/power/extend/15").then(refreshState).then(() => toast("Ditambah 15 menit"));
-$("#btn-cancel-timer").onclick = () => api("/power/cancel").then(refreshState).then(() => toast("Timer dibatalkan"));
+$("#pm-toggle").onclick = () => { closeSheet(); api("/tv/" + (state?.running ? "stop" : "launch")).then(refreshState); };
+$("#pm-30").onclick = () => { closeSheet(); api("/power/in/30").then(refreshState).then(() => toast("Timer 30 menit aktif")); };
+$("#pm-off").onclick = () => { if (!confirm("Matikan PC sekarang?")) return; closeSheet(); api("/power/off").then(() => toast("Mematikan PC...")); };
+$("#btn-ext15").onclick = () => api("/power/extend/15").then(refreshState).then(() => toast("Ditambah 15 menit"));
+$("#btn-can").onclick = () => api("/power/cancel").then(refreshState).then(() => toast("Timer dibatalkan"));
 $("#warn-ext").onclick = () => api("/power/extend/15").then(refreshState).then(() => toast("Ditambah 15 menit"));
 $("#warn-can").onclick = () => api("/power/cancel").then(refreshState).then(() => toast("Timer dibatalkan"));
-$("#media-sleep-sw").onclick = () => {
-  const active = state?.shutdown?.active;
-  api(active ? "/power/cancel" : "/power/in/30").then(refreshState).then(() => toast(active ? "Timer dibatalkan" : "Mati otomatis dalam 30 menit"));
-};
-
-$("#vol-slider").addEventListener("pointerdown", () => { draggingVol = true; });
-$("#vol-slider").addEventListener("pointerup", () => { draggingVol = false; });
-$("#vol-slider").addEventListener("pointercancel", () => { draggingVol = false; });
-$("#vol-slider").oninput = e => { draggingVol = true; $("#vol-pct").textContent = e.target.value + "%"; };
-$("#vol-slider").onchange = e => { draggingVol = false; api("/volume/" + e.target.value).then(refreshState); };
-
 $("#rename-btn").onclick = () => {
-  const name = $("#rename-input").value.trim();
-  if (!name) return;
-  api("/tv/rename", { name }).then(refreshState).then(() => toast("Nama TV diperbarui"));
+  const name = $("#rename-in").value.trim();
+  if (name) api("/tv/rename", { name }).then(refreshState).then(() => toast("Nama TV diperbarui"));
 };
 
-$("#dev-off").onclick = () => { if (confirm("Matikan PC sekarang?")) api("/power/off").then(() => toast("Mematikan PC...")); };
-
-// Power modal
-$("#btn-power-menu").onclick = () => { $("#power-modal").hidden = false; };
-$("#pm-close").onclick = () => { $("#power-modal").hidden = true; };
-$("#power-modal").onclick = e => { if (e.target.id === "power-modal") $("#power-modal").hidden = true; };
-$("#pm-toggle-tv").onclick = () => {
-  $("#power-modal").hidden = true;
-  api("/tv/" + (state?.running ? "stop" : "launch")).then(refreshState);
-};
-$("#pm-timer30").onclick = () => {
-  $("#power-modal").hidden = true;
-  api("/power/in/30").then(refreshState).then(() => toast("Timer mati 30 menit aktif"));
-};
-$("#pm-off").onclick = () => {
-  if (!confirm("Matikan PC sekarang?")) return;
-  $("#power-modal").hidden = true;
-  api("/power/off").then(() => toast("Mematikan PC..."));
-};
-
-// Create Schedule
+// Inline Create Schedule
 function renderNewSched() {
   $("#pick-h").textContent = String(pickH).padStart(2, "0");
   $("#pick-m").textContent = String(pickM).padStart(2, "0");
-  $("#day-chips").innerHTML = DAYS.map((d, i) => `<button type="button" data-day="${i}" class="h-10 rounded-full font-label text-label-md ${
-    pickDays.has(i) ? "bg-light-secondary-container text-light-on-secondary-container" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant"}">${d}</button>`).join("");
-  $$("[data-day]").forEach(b => b.onclick = () => {
-    const i = +b.dataset.day;
-    pickDays.has(i) ? pickDays.delete(i) : pickDays.add(i);
-    renderNewSched();
-  });
-  renderSwitch($("#new-fade"), newFade);
-  renderSwitch($("#new-notify"), newNotify);
+  $("#day-chips").innerHTML = DAYS.map((d, i) => `<button type="button" data-day="${i}" class="${pickDays.has(i) ? "sel" : ""}">${d}</button>`).join("");
+  $$("[data-day]").forEach(b => b.onclick = () => { const i = +b.dataset.day; pickDays.has(i) ? pickDays.delete(i) : pickDays.add(i); renderNewSched(); });
+  $("#new-fade").setAttribute("aria-checked", String(newFade));
+  $("#new-notify").setAttribute("aria-checked", String(newNotify));
 }
+$("#toggle-new-sched").onclick = () => { const box = $("#new-sched-box"); box.hidden = !box.hidden; $("#toggle-new-sched").textContent = box.hidden ? "+ Buat Baru" : "Tutup"; };
 $$("[data-pick]").forEach(b => b.onclick = () => {
   const p = b.dataset.pick;
   if (p === "h+") pickH = (pickH + 1) % 24;
@@ -1125,17 +1254,14 @@ $$("[data-pick]").forEach(b => b.onclick = () => {
 });
 $("#new-fade").onclick = () => { newFade = !newFade; renderNewSched(); };
 $("#new-notify").onclick = () => { newNotify = !newNotify; renderNewSched(); };
-$("#save-sched-btn").onclick = () => {
-  api("/schedules", {
-    op: "add", name: $("#new-sched-name").value.trim() || "Jadwal Mati",
-    hour: pickH, minute: pickM, days: [...pickDays], fade: newFade, notify: newNotify,
-  }).then(() => refreshState()).then(() => { go("jadwal"); toast("Jadwal disimpan"); });
-};
+$("#save-sched").onclick = () => api("/schedules", {
+  op: "add", name: $("#new-name").value.trim() || "Jadwal Mati",
+  hour: pickH, minute: pickM, days: [...pickDays], fade: newFade, notify: newNotify,
+}).then(refreshState).then(() => { $("#new-sched-box").hidden = true; $("#toggle-new-sched").textContent = "+ Buat Baru"; toast("Jadwal disimpan"); });
 
-// Settings toggles
+// Settings
 $$("[data-set]").forEach(b => b.onclick = () => {
-  const k = b.dataset.set;
-  const val = !state?.settings?.[k];
+  const k = b.dataset.set, val = !state?.settings?.[k];
   if (state?.settings) state.settings[k] = val;
   renderState();
   api("/settings", { [k]: val }).then(refreshState);
@@ -1143,18 +1269,14 @@ $$("[data-set]").forEach(b => b.onclick = () => {
 
 // Keyboard & Voice
 function sendText() {
-  const text = $("#kb-input").value.trim();
+  const text = $("#kb-in").value.trim();
   if (!text) return;
-  api("/type", { text, submit: true }).then(() => {
-    $("#kb-input").value = "";
-    refreshState();
-    toast("Teks dikirim ke TV");
-  });
+  api("/type", { text, submit: true }).then(() => { $("#kb-in").value = ""; refreshState(); toast("Teks dikirim"); });
 }
 $("#kb-send").onclick = sendText;
-$("#kb-input").onkeydown = e => { if (e.key === "Enter") sendText(); };
+$("#kb-in").onkeydown = e => { if (e.key === "Enter") sendText(); };
 
-function runVoiceText(raw) {
+function runVoice(raw) {
   const t = raw.toLowerCase();
   if (t.includes("jeda") || t.includes("pause") || t.includes("putar") || t.includes("play")) return sendKey("play");
   if (t.includes("bisu") || t.includes("mute")) return sendKey("mute");
@@ -1164,122 +1286,28 @@ function runVoiceText(raw) {
   if (t.includes("batal")) return api("/power/cancel").then(refreshState);
   const m = t.match(/(\d+)\s*menit/);
   if (t.includes("mati") && m) return api("/power/in/" + m[1]).then(refreshState);
-  $("#kb-input").value = raw;
-  sendText();
+  $("#kb-in").value = raw; sendText();
 }
-
 function fallbackDictation() {
-  // iOS Safari blocks Web Speech API on non-HTTPS LAN URLs (http://192.168.x.x).
   $("#mic-title").textContent = "Pakai Dikte Keyboard iPhone";
-  $("#mic-desc").textContent = "Safari memblokir mikrofon web di koneksi HTTP lokal. Tekan ikon 🎙️ di pojok kanan bawah keyboard iPhone lalu kirim.";
-  $("#kb-input").focus();
-  toast("Tekan ikon 🎙️ di keyboard iPhone untuk bicara");
+  $("#mic-desc").textContent = "Safari memblokir mikrofon web di HTTP lokal. Tekan ikon 🎙️ di pojok kanan bawah keyboard iPhone lalu kirim.";
+  $("#kb-in").focus();
+  toast("Tekan ikon 🎙️ di keyboard iPhone");
 }
-
-function startVoice() {
+$("#mic-btn").onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return fallbackDictation();
   try {
-    const rec = new SR();
-    rec.lang = "id-ID";
+    const rec = new SR(); rec.lang = "id-ID";
     $("#mic-title").textContent = "Mendengarkan...";
-    rec.onresult = e => {
-      const txt = e.results[0][0].transcript;
-      $("#mic-title").textContent = `"${txt}"`;
-      runVoiceText(txt);
-    };
-    rec.onerror = e => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") return fallbackDictation();
-      $("#mic-title").textContent = "Ketuk untuk Bicara ke TV";
-      toast("Gagal mengenali suara");
-    };
-    rec.onend = () => {
-      if ($("#mic-title").textContent === "Mendengarkan...") $("#mic-title").textContent = "Ketuk untuk Bicara ke TV";
-    };
+    rec.onresult = e => { const txt = e.results[0][0].transcript; $("#mic-title").textContent = `"${txt}"`; runVoice(txt); };
+    rec.onerror = e => (e.error === "not-allowed" || e.error === "service-not-allowed") ? fallbackDictation() : toast("Gagal mengenali suara");
+    rec.onend = () => { if ($("#mic-title").textContent === "Mendengarkan...") $("#mic-title").textContent = "Ketuk untuk Bicara"; };
     rec.start();
-  } catch {
-    fallbackDictation();
-  }
-}
-$("#mic-btn").onclick = startVoice;
-
-// Touchpad gestures & cursor
-$("#touch-mode-btn").onclick = () => {
-  touchCursorMode = !touchCursorMode;
-  $("#touch-mode-btn").textContent = touchCursorMode ? "Mode: Kursor PC" : "Mode: Gestur TV";
-  $("#touch-hint").textContent = touchCursorMode
-    ? "Geser untuk gerakkan kursor PC. Ketuk untuk klik kiri."
-    : "Usap atas/bawah/kiri/kanan untuk navigasi. Ketuk sekali untuk OK.";
+  } catch { fallbackDictation(); }
 };
 
-(() => {
-  const pad = $("#touch-surface");
-  const fb = $("#touch-feedback");
-  const pts = new Map();
-  let sx = 0, sy = 0, lx = 0, ly = 0, moved = false, held = false, maxFingers = 0, hold = null;
-  let accX = 0, accY = 0, accScroll = 0, flush = null;
-  const flushMouse = () => {
-    flush = null;
-    if (accScroll) { api("/mouse", { action: "scroll", dy: accScroll }); accScroll = 0; }
-    else if (accX || accY) { api("/mouse", { action: "move", dx: accX, dy: accY }); accX = 0; accY = 0; }
-  };
-  pad.addEventListener("pointerdown", e => {
-    if (e.target.closest("button")) return;
-    pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 1) {
-      sx = lx = e.clientX; sy = ly = e.clientY;
-      moved = false; held = false; maxFingers = 1;
-      clearTimeout(hold);
-      hold = setTimeout(() => {
-        if (!moved && pts.size === 1) {
-          held = true; moved = true;
-          fb.textContent = touchCursorMode ? "Klik Kanan" : "Kembali";
-          touchCursorMode ? api("/mouse", { action: "rclick" }) : sendKey("back");
-        }
-      }, 520);
-    } else {
-      maxFingers = Math.max(maxFingers, pts.size);
-      clearTimeout(hold);
-    }
-  });
-  pad.addEventListener("pointermove", e => {
-    if (!pts.has(e.pointerId)) return;
-    pts.set(e.pointerId, [e.clientX, e.clientY]);
-    const dx = e.clientX - lx, dy = e.clientY - ly;
-    lx = e.clientX; ly = e.clientY;
-    if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) {
-      moved = true;
-      clearTimeout(hold);
-    }
-    if (touchCursorMode && moved) {
-      if (pts.size >= 2) accScroll += Math.round(dy * -4);
-      else { accX += Math.round(dx * 1.8); accY += Math.round(dy * 1.8); }
-      if (!flush) flush = setTimeout(flushMouse, 40);
-    }
-  });
-  const end = e => {
-    if (!pts.has(e.pointerId)) return;
-    pts.delete(e.pointerId);
-    clearTimeout(hold);
-    if (pts.size > 0) return;
-    if (held) return;
-    if (touchCursorMode) {
-      if (!moved && maxFingers === 1) { fb.textContent = "Klik"; api("/mouse", { action: "click" }); }
-      return;
-    }
-    const tx = e.clientX - sx, ty = e.clientY - sy;
-    if (maxFingers >= 2 && !moved) { fb.textContent = "Kembali"; sendKey("back"); return; }
-    if (Math.max(Math.abs(tx), Math.abs(ty)) < 26) { fb.textContent = "OK"; sendKey("ok"); return; }
-    const k = Math.abs(tx) > Math.abs(ty) ? (tx > 0 ? "right" : "left") : (ty > 0 ? "down" : "up");
-    fb.textContent = k.toUpperCase();
-    sendKey(k);
-  };
-  pad.addEventListener("pointerup", end);
-  pad.addEventListener("pointercancel", e => { pts.delete(e.pointerId); clearTimeout(hold); });
-})();
-
 renderNewSched();
-go("remote");
 refreshState();
 setInterval(renderCountdown, 1000);
 setInterval(() => { if (state?.settings?.auto_reconnect !== false) refreshState(); }, 3000);

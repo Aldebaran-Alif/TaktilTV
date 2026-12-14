@@ -2,13 +2,13 @@
 
 # ▶ TaktilTV
 
-**Turn any Windows PC + Brave Browser into a real YouTube Smart TV — with native YouTube Cast (DIAL) discovery, 1080p/4K unlock, HQ thumbnails, and a tactile mobile web remote.**
+**Turn any Windows PC + Brave Browser into a real YouTube Smart TV — with native YouTube Cast (DIAL) discovery, 1080p/4K unlock, HQ thumbnails, and an Apple-inspired fluid mobile web remote.**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](#requirements)
 [![Browser](https://img.shields.io/badge/Brave-Kiosk%20TV%20Mode-FB542B?style=flat-square&logo=brave&logoColor=white)](https://brave.com/)
-[![Dependencies](https://img.shields.io/badge/Core%20Dependencies-Zero-006A63?style=flat-square)](#quick-start)
-[![License](https://img.shields.io/badge/License-MIT-9B2F00?style=flat-square)](LICENSE)
+[![Dependencies](https://img.shields.io/badge/Core%20Dependencies-Zero-30D158?style=flat-square)](#quick-start)
+[![License](https://img.shields.io/badge/License-MIT-0A84FF?style=flat-square)](LICENSE)
 
 </div>
 
@@ -19,10 +19,10 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><img src="docs/remote-light.png" width="195" alt="Remote Light Mode"/><br/><sub><b>Remote (Light)</b></sub></td>
-    <td align="center"><img src="docs/remote-dark.png" width="195" alt="Remote Dark Mode"/><br/><sub><b>Remote (Dark)</b></sub></td>
-    <td align="center"><img src="docs/schedule.png" width="195" alt="Sleep Timer & Schedule"/><br/><sub><b>Sleep Schedule</b></sub></td>
-    <td align="center"><img src="docs/media.png" width="195" alt="Media & Master Volume"/><br/><sub><b>Media & Volume</b></sub></td>
+    <td align="center"><img src="docs/remote-dark.png" width="195" alt="Apple-style Remote Dark Mode"/><br/><sub><b>Remote (Dark OLED)</b></sub></td>
+    <td align="center"><img src="docs/remote-light.png" width="195" alt="Apple-style Remote Light Mode"/><br/><sub><b>Remote (Light)</b></sub></td>
+    <td align="center"><img src="docs/sheet-sleep.png" width="195" alt="Interruptible Sleep Timer Sheet"/><br/><sub><b>Sleep &amp; Schedules Sheet</b></sub></td>
+    <td align="center"><img src="docs/sheet-tv.png" width="195" alt="Display and Monitor Sheet"/><br/><sub><b>Monitors &amp; Display Sheet</b></sub></td>
   </tr>
 </table>
 </div>
@@ -33,18 +33,14 @@
 
 Opening `youtube.com/tv` in a desktop browser usually hits four walls: YouTube blocks desktop User-Agents, caps streams at **480p**, serves blurry **360p thumbnails**, and your phone's YouTube app can't cast to your PC.
 
-**TaktilTV** solves all of that in one lightweight Python script — no Electron bloat, no paid apps, and zero required dependencies:
+**TaktilTV** solves all of that in one lightweight Python script — no Electron bloat, no external UI CDNs, and zero required dependencies:
 
 - **📺 Native YouTube Cast (DIAL + SSDP)** — Your PC appears directly inside the YouTube mobile app's **Cast / Play on TV** list over Wi-Fi.
 - **🎬 Fullscreen Kiosk + 1080p/4K Unlock + HQ Thumbnails** — Spoofs a modern Cobalt TV engine, patches `MediaSource.isTypeSupported` to unlock full HD/4K streams, and upgrades blurry `hqdefault` thumbnails to crisp `hq720` via a bundled isolated MV3 extension (`hq-thumbs/`).
-- **📱 10-Screen Tactile Phone Remote** — Scan the terminal QR code from iPhone Safari or Android Chrome (works great with *Add to Home Screen*):
-  - **D-Pad & Media Controls** with hold-to-repeat arrows and video skip (`Prev` / `Next` / `±10s` / `Captions`).
-  - **Touchpad & Gestures** — switch between *TV Swipe Gestures* and *PC Mouse Cursor* (move, click, right-click, 2-finger scroll).
-  - **Keyboard & Voice** — type Unicode text straight into YouTube TV search from your phone.
-  - **Live Master Volume Sync + On-Screen HUD** — controls Windows Core Audio directly with a floating volume bar over fullscreen video.
-  - **Smart Sleep Timer & Recurring Schedules** — quick presets (`15m`, `30m`, `1h`, `2h`), custom daily schedules, 60-second gentle volume fade-out, pre-shutdown warning banner, and shutdown history.
-  - **Multi-Monitor Switcher** — pick your monitor from the CLI or move YouTube TV between monitors right from your phone.
-  - **Light & Dark Theme** — warm terracotta & teal Material 3 design.
+- **📱 Fluid Apple-Style Mobile Web Remote** — 100% self-contained HTML/CSS/JS (zero external CDNs, instant load on local Wi-Fi, native SF Pro typography on iOS/macOS):
+  - **Edge-to-Edge Touchpad + Direct Tap Arrows** — swipe anywhere with a 2D spring reticle, tap center for **OK**, tap/hold the 4 edges for rapid D-Pad navigation, or toggle **PC Mouse Cursor** mode (1:1 move, click, right-click, 2-finger scroll).
+  - **Control Center Fluid Volume Bar** — always accessible under your thumb with 1:1 tracking and soft rubber-band stretch past `0%` / `100%`, paired with a 60fps floating **Apple-style PC Volume Capsule HUD** over fullscreen video.
+  - **Interruptible Draggable iOS Sheets** — Sleep Timer & Recurring Schedules (with 60s gentle volume fade-out & warning banner), Keyboard & Voice Search, Multi-Monitor Switcher, Power Menu, and Dark/Light Settings rise from bottom with real spring physics, momentum projection, and background depth scaling.
 - **🖥️ Clean Interactive CLI** — styled terminal setup with arrow-key monitor picker, live status card, and instant QR code.
 - **🔒 Isolated & Local-Only** — uses a separate Brave profile (`brave-tv-profile/`) so your normal browser tabs stay untouched; all control endpoints require an `X-Remote` header to block cross-site requests.
 
@@ -108,8 +104,8 @@ python yt_tv.py --selftest
 
 ```text
 TaktilTV/
-├── yt_tv.py              # DIAL/SSDP server, HTTP remote API, Windows audio HUD, CLI
-├── remote.html           # 10-screen mobile web remote (Light & Dark themes)
+├── yt_tv.py              # DIAL/SSDP server, HTTP remote API, Apple-style volume HUD, CLI
+├── remote.html           # Fluid Apple-style mobile web remote (zero external CDNs)
 ├── start.bat             # UTF-8 Windows launcher
 ├── requirements.txt      # Optional qrcode dependency
 ├── hq-thumbs/            # Isolated MV3 extension for Brave TV profile
@@ -123,6 +119,7 @@ TaktilTV/
 
 ## 📝 Notes
 
+- **Optional Local SF Pro Font on Windows/Android:** On iOS/macOS, `-apple-system` already uses native SF Pro automatically. If you want SF Pro on non-Apple devices and the Windows volume HUD, place your own `SF-Pro.ttf` in `fonts/SF-Pro.ttf` (ignored by Git).
 - **Browser Voice Button on iPhone:** iOS Safari restricts the Web Speech API on non-HTTPS local LAN URLs (`http://192.168.x.x`). TaktilTV automatically focuses the search input so you can tap the built-in **🎙️ dictation key** on the iPhone keyboard.
 - **No Cloud / No Account Required:** Everything runs 100% on your local Wi-Fi network.
 

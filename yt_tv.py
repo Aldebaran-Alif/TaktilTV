@@ -496,34 +496,128 @@ def _overlay():
     root = tk.Tk()
     root.overrideredirect(True)  # no window frame; topmost keeps it over the kiosk TV window
     root.attributes("-topmost", True)
-    root.attributes("-alpha", 0.94)
-    w, h = 70, 286  # ~10% bigger than the first version
-    root.geometry(f"{w}x{h}+{screen[0] + screen[2] - w - 44}+{screen[1] + (screen[3] - h) // 2}")
-    c = tk.Canvas(root, width=w, height=h, bg="#141414", highlightthickness=0)
+    KEY = "#010101"  # chroma key for true rounded capsule corners on Windows
+    root.attributes("-transparentcolor", KEY)
+    root.attributes("-alpha", 0.0)
+    w, h = 76, 300
+    root.geometry(f"{w}x{h}+{screen[0] + screen[2] - w - 40}+{screen[1] + (screen[3] - h) // 2}")
+    root.update_idletasks()
+    # Click-through & never steal focus from fullscreen YouTube TV.
+    hwnd = user32.GetParent(root.winfo_id()) or root.winfo_id()
+    ex = user32.GetWindowLongW(hwnd, -20)  # GWL_EXSTYLE
+    user32.SetWindowLongW(hwnd, -20, ex | 0x08000020 | 0x00000080)  # NOACTIVATE | TRANSPARENT | TOOLWINDOW
+
+    c = tk.Canvas(root, width=w, height=h, bg=KEY, highlightthickness=0)
     c.pack()
-    c.create_rectangle(24, 55, 46, 264, fill="#3a3a3a", outline="")
-    fill = c.create_rectangle(24, 264, 46, 264, fill="#fff", outline="")
-    text = c.create_text(35, 26, fill="#fff", font=("Segoe UI", 15, "bold"))
-    root.withdraw()  # hidden = hidden; an alpha-0 window would still swallow clicks
-    hide = None
+
+    def pill(x1, y1, x2, y2, **kw):
+        r = min(x2 - x1, y2 - y1) / 2
+        pts = [x1 + r, y1, x2 - r, y1, x2, y1, x2, y1 + r, x2, y2 - r, x2, y2,
+               x2 - r, y2, x1 + r, y2, x1, y2, x1, y2 - r, x1, y1 + r, x1, y1]
+        return c.create_polygon(pts, smooth=True, splinesteps=24, **kw)
+
+    # Outer Apple dark glass capsule with subtle 1px catchlight rim.
+    pill(1, 1, w - 1, h - 1, fill="#38383A", outline="")
+    pill(2, 2, w - 2, h - 2, fill="#1C1C1E", outline="")
+
+    # Track geometry (Control Center vertical capsule).
+    tx1, tx2, ty1, ty2 = 24, 52, 54, 240
+    track_h = ty2 - ty1
+    pill(tx1, ty1, tx2, ty2, fill="#323236", outline="")
+
+    # Dynamic white fill (built from rounded caps + center rect so height animates cleanly at 60fps).
+    fill_top = c.create_oval(tx1, ty2 - 28, tx2, ty2, fill="#FFFFFF", outline="")
+    fill_bot = c.create_oval(tx1, ty2 - 28, tx2, ty2, fill="#FFFFFF", outline="")
+    fill_mid = c.create_rectangle(tx1, ty2 - 14, tx2, ty2 - 14, fill="#FFFFFF", outline="")
+    sf_path = rf"{sys.path[0]}\fonts\SF-Pro.ttf"
+    if os.path.exists(sf_path):
+        ctypes.windll.gdi32.AddFontResourceExW(sf_path, 0x10, 0)  # FR_PRIVATE: load SF Pro for this process
+    hud_font = ("SF Pro", 13, "bold") if os.path.exists(sf_path) else ("Segoe UI Semibold", 13)
+    pct_txt = c.create_text(w // 2, 30, text="50", fill="#FFFFFF", font=hud_font)
+
+    # Minimal Apple-style speaker icon at bottom.
+    cy = 268
+    spk_body = c.create_polygon(28, cy - 4, 33, cy - 4, 39, cy - 9, 39, cy + 9, 33, cy + 4, 28, cy + 4,
+                                fill="#FFFFFF", outline="")
+    w1 = c.create_arc(36, cy - 6, 45, cy + 6, start=-50, extent=100, style="arc", outline="#FFFFFF", width=2)
+    w2 = c.create_arc(38, cy - 10, 50, cy + 10, start=-50, extent=100, style="arc", outline="#FFFFFF", width=2)
+    slash = c.create_line(27, cy - 10, 49, cy + 10, fill="#FF453A", width=2.4, capstyle="round")
+
+    root.withdraw()
+    shown = False
+    cur_lvl = target_lvl = VOL_STATE[0] / 100.0
+    vel_lvl = 0.0
+    cur_alpha = target_alpha = 0.0
+    muted = False
+    hide_at = 0.0
+
+    def draw_level(lvl, mut):
+        v = 0.0 if mut else max(0.0, min(1.0, lvl))
+        fh = v * track_h
+        col = "#FF453A" if mut else "#FFFFFF"
+        if fh < 2:
+            for item in (fill_top, fill_bot, fill_mid):
+                c.itemconfigure(item, state="hidden")
+        else:
+            d = min(tx2 - tx1, fh)
+            y_top = ty2 - fh
+            c.coords(fill_bot, tx1, ty2 - d, tx2, ty2)
+            c.coords(fill_top, tx1, y_top, tx2, y_top + d)
+            c.coords(fill_mid, tx1, y_top + d / 2, tx2, ty2 - d / 2)
+            for item in (fill_top, fill_bot, fill_mid):
+                c.itemconfigure(item, fill=col, state="normal")
+        c.itemconfigure(pct_txt, text="—" if mut else f"{round(v * 100)}", fill="#8E8E93" if mut else "#FFFFFF")
+        c.itemconfigure(spk_body, fill="#8E8E93" if mut else "#FFFFFF")
+        c.itemconfigure(w1, state="normal" if (not mut and v > 0.05) else "hidden")
+        c.itemconfigure(w2, state="normal" if (not mut and v > 0.5) else "hidden")
+        c.itemconfigure(slash, state="normal" if mut else "hidden")
 
     def tick():
-        nonlocal hide
+        nonlocal shown, cur_lvl, target_lvl, vel_lvl, cur_alpha, target_alpha, muted, hide_at
+        now = time.time()
+        got = False
         try:
             while True:
-                lvl, mut = OVL.get_nowait()
-                root.geometry(f"{w}x{h}+{screen[0] + screen[2] - w - 44}+{screen[1] + (screen[3] - h) // 2}")
-                c.coords(fill, 24, 264 - round(209 * (0 if mut else lvl)), 46, 264)
-                c.itemconfigure(fill, fill="#777" if mut else "#fff")
-                c.itemconfigure(text, text="MUTE" if mut else f"{round(lvl * 100)}%")
-                root.deiconify()
-                root.lift()
-                if hide:
-                    root.after_cancel(hide)
-                hide = root.after(1400, root.withdraw)
+                target_lvl, muted = OVL.get_nowait()
+                got = True
         except queue.Empty:
             pass
-        root.after(50, tick)
+
+        if got:
+            root.geometry(f"{w}x{h}+{screen[0] + screen[2] - w - 40}+{screen[1] + (screen[3] - h) // 2}")
+            if not shown:
+                cur_lvl = 0.0 if muted else target_lvl
+                vel_lvl = 0.0
+                root.deiconify()
+                root.lift()
+                shown = True
+            target_alpha = 0.94
+            hide_at = now + 1.55
+
+        if shown:
+            if now >= hide_at:
+                target_alpha = 0.0
+            # Critically damped spring for volume fill (Apple response ~0.22s).
+            dt = 0.016
+            omega = 28.0
+            tgt = 0.0 if muted else target_lvl
+            acc = -omega * omega * (cur_lvl - tgt) - 2.0 * omega * vel_lvl
+            vel_lvl += acc * dt
+            cur_lvl += vel_lvl * dt
+            if abs(cur_lvl - tgt) < 0.001 and abs(vel_lvl) < 0.005:
+                cur_lvl, vel_lvl = tgt, 0.0
+            # Interruptible alpha fade in/out.
+            cur_alpha += (target_alpha - cur_alpha) * (0.38 if target_alpha > cur_alpha else 0.18)
+            if target_alpha == 0.0 and cur_alpha < 0.02:
+                cur_alpha = 0.0
+                root.attributes("-alpha", 0.0)
+                root.withdraw()
+                shown = False
+            else:
+                draw_level(cur_lvl, muted)
+                root.attributes("-alpha", cur_alpha)
+
+        root.after(16 if shown else 50, tick)
 
     root.after(50, tick)
     root.mainloop()
@@ -569,6 +663,13 @@ class Dial(BaseHTTPRequestHandler):
         if self.path in ("/", "/remote"):
             with open(rf"{sys.path[0]}\remote.html", "rb") as f:
                 self.reply(200, f.read(), {"Content-Type": "text/html; charset=utf-8"})
+        elif self.path == "/fonts/SF-Pro.ttf":
+            fp = rf"{sys.path[0]}\fonts\SF-Pro.ttf"
+            if os.path.exists(fp):
+                with open(fp, "rb") as f:
+                    self.reply(200, f.read(), {"Content-Type": "font/ttf", "Cache-Control": "public, max-age=31536000, immutable"})
+            else:
+                self.reply(404)
         elif self.path == "/state":
             mons = monitors()
             with STATE_LOCK:
