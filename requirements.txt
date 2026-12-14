@@ -1,0 +1,3 @@
+# Optional: renders the terminal QR code for instant phone pairing.
+# TaktilTV works without any third-party packages if omitted.
+qrcode>=7.4

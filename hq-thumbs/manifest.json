@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube TV HQ Thumbnails",
+  "version": "1.0",
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/tv*"],
+    "js": ["caps.js"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "world": "MAIN"
+  }, {
+    "matches": ["https://www.youtube.com/tv*"],
+    "js": ["hq.js"],
+    "run_at": "document_start",
+    "all_frames": true
+  }]
+}
